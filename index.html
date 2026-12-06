@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>C50 Çekim Reçeteleri</title>
+<meta name="theme-color" content="#0d0e10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="C50 Reçete">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
+<style>
+/* VOICE  set aracı: kısa, net, sette tek elle okunur
+   IDEA   C50'nin kendi durum ekranı: ayarlar kamera monitörü gibi okunur
+   PICTURE seçili reçetenin büyük monitör okuma kartı
+   COLOUR kamera siyahı zemin, sıcak beyaz yazı, REC kırmızısı vurgu, zebra sarısı yalnız uyarıda
+   TYPE   Barlow Condensed okumalar + Barlow metin
+   LAYOUT telefon: başlık, filtre, liste, altta sekme çubuğu; geniş ekranda 760px orta sütun */
+:root{color-scheme:dark;--bg:#0d0e10;--panel:#16181c;--line:#2a2d33;--ink:#eeece6;--mut:#9b9da4;--red:#ff4136;--yel:#ffd43b;--ok:#5fd38d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+h1{font:700 clamp(32px,8vw,46px)/1.05 'Barlow Condensed',sans-serif;letter-spacing:-.01em;margin:4px 0 12px;text-wrap:balance}
+h2{font:700 23px/1.1 'Barlow Condensed',sans-serif;margin:28px 0 8px}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+input,select,textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;min-height:46px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font:700 21px 'Barlow Condensed',sans-serif}
+.rec{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 28%,transparent);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.sync{font-size:13px;color:var(--mut);text-align:right}
+main{max-width:760px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(100px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#111215;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{position:relative;background:none;border:0;min-height:58px;color:var(--mut);font:600 17px 'Barlow Condensed',sans-serif;cursor:pointer}
+.tabs button[aria-current=true]{color:var(--ink)}
+.tabs button[aria-current=true]::before{content:'';position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--red)}
+</style>
+<header class="top"><div class="brand"><span class="rec" aria-hidden="true"></span>C50 Reçete</div><span id="sync" class="sync">Yükleniyor…</span></header>
+
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 15px;border-radius:22px;border:1px solid var(--line);background:none;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.card:hover{border-color:#3d4148}
+.card .ct{display:flex;justify-content:space-between;gap:10px}
+.card b{font:600 21px/1.2 'Barlow Condensed',sans-serif}
+.star{color:var(--yel)}
+.s{display:block;color:var(--mut);font-size:14px}
+.strip{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;font:600 16px 'Barlow Condensed',sans-serif}
+.strip span{white-space:nowrap}
+.strip .g{color:var(--red)}
+.note,.empty{color:var(--mut);font-size:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer}
+.btn:hover{border-color:#3d4148}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.on{color:var(--yel)}
+.btn.wide{width:100%;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+</style>
+<main id="app"><h1>Hangi çekim?</h1><p class="note">Reçeteler yükleniyor…</p></main>
+
+<style>
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.back{background:none;border:0;color:var(--ink);font:600 17px Barlow,sans-serif;min-height:44px;padding:0;cursor:pointer}
+.sub{color:var(--mut);margin:-6px 0 16px}
+.mon{background:#050506;border:1px solid #33363d;border-radius:16px;padding:12px;box-shadow:inset 0 0 0 5px #0b0c0e}
+.mhd{display:flex;justify-content:space-between;gap:10px;font:600 14px 'Barlow Condensed',sans-serif;color:var(--mut);padding:2px 4px 10px}
+.stby{display:flex;align-items:center;gap:6px;color:var(--ink)}
+.stby::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#26292f;border-radius:10px;overflow:hidden}
+.cell{background:#050506;padding:10px 10px 12px}
+.cell small{display:block;color:var(--mut);font:600 13px 'Barlow Condensed',sans-serif}
+.cell b{display:block;font:700 clamp(27px,7.4vw,42px)/1 'Barlow Condensed',sans-serif;margin-top:4px;overflow-wrap:anywhere}
+.cell i{display:block;font-style:normal;color:var(--mut);font-size:13px;line-height:1.3;margin-top:6px}
+.mft{display:grid;gap:4px;margin-top:10px;padding:0 4px 2px;font-size:14px;color:#d6d4cd}
+.mft span{color:var(--mut);margin-right:6px}
+@media(max-width:380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rows{margin:6px 0 0}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row dt{color:var(--mut);font-weight:600}
+.row dd{margin:0}
+@media(max-width:480px){.row{grid-template-columns:1fr;gap:2px}}
+.warn{list-style:none;padding:0;margin:0}
+.warn li{padding:8px 0 8px 22px;position:relative;border-top:1px solid var(--line)}
+.warn li::before{content:'▲';position:absolute;left:0;top:10px;color:var(--yel);font-size:12px}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);min-height:44px;cursor:pointer}
+.checks input{width:22px;height:22px;min-height:0;flex:none;margin:2px 0 0;accent-color:var(--red)}
+.checks input:checked+span{color:var(--mut);text-decoration:line-through}
+.cnt{font:600 17px Barlow,sans-serif;color:var(--mut);margin-left:6px}
+.conf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;border:1px solid var(--red);border-radius:12px}
+.conf span{flex:1 1 12em}
+textarea{resize:vertical;line-height:1.45}
+.prog b{font:700 clamp(44px,12vw,64px)/1 'Barlow Condensed',sans-serif}
+.bar{height:8px;background:var(--panel);border-radius:4px;overflow:hidden;margin:10px 0 18px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f span{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.f.full,.form .btns{grid-column:1/-1}
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.calc h2{margin:0 0 12px}
+.calc input,.calc select{background:var(--bg)}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.res{margin-top:14px;font:700 clamp(34px,9vw,50px)/1 'Barlow Condensed',sans-serif}
+.res small{display:block;font:500 15px/1.45 Barlow,sans-serif;color:#cfcdc6;margin-top:8px}
+.bk{margin-top:28px}
+.file{position:relative;display:inline-flex;align-items:center;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+.upd{position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 14px;font-weight:600}
+.upd .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.okc{color:var(--ok);font-style:normal;font-weight:600}
+.bad{color:var(--yel);font-style:normal;font-weight:600}
+</style>
+
+<nav class="tabs" aria-label="Bölümler">
+<button data-tab="list" aria-current="true">Reçeteler</button>
+<button data-tab="calc" aria-current="false">Hesapla</button>
+<button data-tab="check" aria-current="false">Çekim öncesi</button>
+</nav>
+
+<script>
+{
+const R=[
+{id:'base',cat:'Genel',name:'C50 temel kurulum',sub:'Her çekimin başlangıç noktası',
+fps:'25p · 50.00 Hz sistem',sh:'180° · 1/50',iso:'800 · Log/RAW taban ISO',t:'T2.8',wb:'5600K · elle, ışığa eşle',gm:'C-Log 3 · zor kontrastta C-Log 2',
+sensor:'Full Frame 16:9 · 4K UHD (7K okumadan oversample)',codec:'XF-AVC Intra 10-bit 4:2:2 · CFexpress (Lexar Diamond 512 GB)',
+lens:'35 mm ile başla; 18 mm geniş, 85 mm detay',nd:'C50’de dahili ND yok. Vespid’lerin hepsi 77 mm: tek VND üçüne de uyar.',
+light:'Önce mevcut ışığa bak; Ray 360c ana, Forza 60B II dolgu/arka ışık.',audio:'48 kHz / 24-bit, tepeler −12 dB civarı, kulaklıkla dinle',sup:'Tripod',
+exp:'%18 gri: C-Log 3’te ≈35 IRE, C-Log 2’de ≈40–42 IRE. Monitörde BT.709 görüntü yardımı açık.',
+tips:['Sistem frekansı 50.00 Hz (Türkiye şebekesi 50 Hz)','Beyaz dengesi Kelvin olarak elle','Vespid manuel: odak Nano II ile, lens değişince yeniden kalibre','Kayıt Log, monitör BT.709 görüntü yardımıyla'],
+warn:['Dahili ND yok: dış mekânda VND olmadan 180° shutter tutulamaz','Lamba titreşimi: 50 Hz ışıkta güvenli shutter 1/50 ve 1/100 (Hesapla sekmesi)']},
+
+{id:'rest-tabak',cat:'Restoran',name:'Tabak ve ürün hero',sub:'Yemek yakın plan, buhar, doku',
+fps:'25p',sh:'180° · 1/50',iso:'800',t:'T2.8 · T4’e kadar kıs',wb:'3600K · mekân ışığına eşle',gm:'C-Log 3',
+sensor:'Full Frame 16:9 · 4K, 2. slota 9:16 2K kırpma (Reels)',codec:'XF-AVC Intra 10-bit',
+lens:'85 mm detay · 35 mm tabak ve masa',nd:'Gerekmez',
+light:'Ray 360c arkadan-yandan (saat 10–11 yönü), difüzörlü: buhar ve doku bununla çıkar. Forza 60B II düşük güçte dolgu ya da hiç. Karşı tarafa siyah bayrak (negatif dolgu).',
+audio:'Cızırtı, kesme, dökme seslerini kamera mikrofonuyla ayrıca kaydet',sup:'Tripod + slider, yavaş itme',
+exp:'Tabak ve sos parlamaları dışında zebra görünmesin',
+tips:['Buhar ancak koyu arka plan + arka ışıkla görünür','Hero tabak için yedek tabak iste; yemek birkaç dakikada söner','Çatal-bıçak ve tabak kenarında kamera yansıması var mı bak'],
+warn:['Kadrajda mekân lambası varsa 1/50 dışına çıkma (titreşim)']},
+
+{id:'rest-mekan',cat:'Restoran',name:'Mekân ve atmosfer',sub:'Akşam ambiyansı, gimbal ile dolaşma',
+fps:'50p · 25p kurguda %50 ağır',sh:'180° · 1/100',iso:'800 · çok loşsa 6400',t:'T2.8 · gerekirse T1.9',wb:'3800K · sıcaklık kalsın',gm:'C-Log 2 · lambalar için geniş aralık',
+sensor:'Full Frame 16:9 · 4K',codec:'XF-AVC Intra 10-bit',
+lens:'18 mm',nd:'Gerekmez',
+light:'Mekân ışığı ana ışık. Forza 60B II gizli bir köşeden, düşük güçte, masa ve yüzler için. Ray 360c genelde gereksiz.',
+audio:'30 sn ortam sesi (room tone) ayrı kaydet',sup:'DJI RS 4 gimbal',
+exp:'Lambalar (pratik ışıklar) patlayabilir, yüzler ve masa doğru pozlansın',
+tips:['ISO’da ara değer yerine iki tabandan birini seç: 800 ya da 6400','18 mm takınca gimbali yeniden dengele','Kadraja giren müşterilerden izin al'],
+warn:['50p’de yalnız 1/100 titreşimsiz; 1/120 gibi değerler lambaları titretir','Hızlı pan yapma: rolling shutter eğilmesi']},
+
+{id:'slowmo',cat:'Restoran',name:'Ağır çekim',sub:'Dökme, sos, serpme, sıvı ve parçacık',
+fps:'S&F 100 · 25p kurguda %25',sh:'180° · 1/200, yalnız titreşimsiz ışıkta',iso:'800',t:'T2.8',wb:'5600K · ışıklara eşle',gm:'C-Log 3',
+sensor:'Full Frame 16:9 · 4K (120 fps’e kadar)',codec:'S&F modunda kameranın izin verdiği 10-bit format',
+lens:'85 mm',nd:'Gerekmez',
+light:'Ray 360c güçlü arka ışık: sıvı arkadan ışıklanınca parlar. Forza 60B II önden yumuşak. 1/200 çok ışık ister, ışıkları yakın koy.',
+audio:'S&F’de ses kaydı olmayabilir; sesi ayrı kaydet',sup:'Tripod, sabit kadraj',
+exp:'Sıvının parlak kenarı kırpılabilir, ürün doğru pozlansın',
+tips:['Daha ağır için 2K 180 fps: Full Frame modunda açı yaklaşık %12 kırpılır','Odak noktasını önceden işaretle (Nano II A-B)','Dökmeyi önce prova et, sonra kayda bas'],
+warn:['Kadrajda mekân lambası varsa 1/200 titrer: 1/100 (360°) kullan','Yüksek fps’te ışık yetmezse gürültü artar; ISO’yu 800’ün üstüne ara değere çekme']},
+
+{id:'klinik-roportaj',cat:'Klinik',name:'Hekim anlatımı / röportaj',sub:'Kameraya konuşan kişi, testimonial',
+fps:'25p',sh:'180° · 1/50',iso:'800',t:'T2.8 · 85 mm’de T4 daha güvenli',wb:'5600K · ışıklar da 5600K',gm:'C-Log 3',
+sensor:'Full Frame 3:2 open gate: yatay ve dikey tek çekimden',codec:'Cinema RAW Light LT ya da XF-AVC Intra',
+lens:'35 mm göğüs plan · 85 mm yakın',nd:'Gerekmez',
+light:'Ray 360c ana ışık, büyük softbox, 45° ve göz hizasının biraz üstünde. Forza 60B II arkadan saç-omuz ışığı. Karşı tarafa siyah bayrak.',
+audio:'Yaka mikrofonu ana, XLR’ye shotgun yedek; tepe −12 dB, kulaklıkla dinle',sup:'Tripod, lens göz hizasında',
+exp:'%18 gri ≈35 IRE (C-Log 3); cilt bunun yaklaşık 1 stop üstünde',
+tips:['Sandalye sabit, döner sandalye olmasın: T2.8’de odak payı dar','Kişiyi arka plandan 1,5–2 m öne al','Arka plana Forza ile küçük ışık lekesi: derinlik'],
+warn:['Hasta yorumu ve önce/sonra içerik sağlık tanıtım kurallarına takılabilir: yayından önce kontrol et','Arka planda hasta bilgisi olan ekran ya da dosya olmasın (KVKK)']},
+
+{id:'klinik-mekan',cat:'Klinik',name:'Klinik mekân ve cihaz',sub:'Temiz, ferah, güven veren b-roll',
+fps:'50p · 25p kurguda %50 ağır',sh:'180° · 1/100',iso:'800',t:'T4 · T2.8–T5.6',wb:'5200K · gri kartla ölç',gm:'C-Log 3',
+sensor:'Full Frame 16:9 · 4K',codec:'XF-AVC Intra 10-bit',
+lens:'18 mm mekân · 35 mm cihaz detayı',nd:'Pencere varsa VND',
+light:'Tavan ışığı ana ışık. Koyu köşeye Forza 60B II, cihaz detayına Ray 360c yumuşak.',
+audio:'Gerekmez; ortam sesi kaydet',sup:'DJI RS 4 gimbal',
+exp:'Beyaz duvar ve önlükler kırpılmasın; zebrayı beyazlara göre kur',
+tips:['Ucuz tavan LED’leri yeşil kaçırır: grade’de yeşil-macenta düzelt','Cihaz ekranlarını kapat ya da kadrajdan çıkar'],
+warn:['Bazı tavan LED’leri 1/100’de bile titreyebilir: kayıttan önce monitörde kontrol et','Hasta yüzü ve verisi kadraja girmesin (KVKK)']},
+
+{id:'taki-makro',cat:'Takı',name:'Takı makro',sub:'Yüzük, kolye, çelik takı pırıltısı',
+fps:'25p · dönen tablada 50p',sh:'180° · 1/50',iso:'800',t:'T8 · T5.6–T11',wb:'5600K · sabit',gm:'RAW · grade’de C-Log 2',
+sensor:'Full Frame 3:2 open gate 7K: sonradan kırpma payı',codec:'Cinema RAW Light LT (512 GB ≈ 65 dk)',
+lens:'85 mm + 77 mm yakın çekim filtresi (+2 diopter)',nd:'Gerekmez',
+light:'Ray 360c büyük difüzörle üstten ya da ışık çadırı. Forza 60B II küçük ve sert, yandan: pırıltı noktaları için. Beyaz ve siyah kartonlarla yansımayı çiz.',
+audio:'Gerekmez',sup:'Tripod + dönen tabla + slider',
+exp:'Pırıltı noktaları kırpılabilir; metal yüzey detay tutsun',
+tips:['Çelik ayna gibidir: kamera ya da sen yansıyorsan siyah bezle kapat','Toz için hava pompası ve eldiven','T8’de bile alan derinliği milimetrik: odağı Nano II ile çek'],
+warn:['Diopter kenarlarda yumuşaklık yapar: ürünü kadraj ortasında tut','RAW’da kart hızla dolar: Hesapla > Kart süresi']},
+
+{id:'emlak-ic',cat:'Emlak',name:'İç mekân turu',sub:'Pencereli odalar, gimbal yürüyüşü',
+fps:'50p · 25p kurguda %50 ağır',sh:'180° · 1/100',iso:'800',t:'T4 · T5.6’ya kadar',wb:'5600K · gün ışığına eşle',gm:'C-Log 2 · pencere için',
+sensor:'Full Frame 16:9 · 4K',codec:'XF-AVC Intra 10-bit',
+lens:'18 mm',nd:'Gerekmez; çok parlak pencerede hafif ND',
+light:'Bütün lambaları ve perdeleri aç. Karanlık köşeye Forza 60B II tavana sektirilmiş.',
+audio:'Gerekmez',sup:'DJI RS 4 gimbal, yavaş ve düz yürüyüş',
+exp:'Pencere dışı en fazla hafif kırpılsın; C-Log 2 en geniş dinamik aralık',
+tips:['Dikey çizgiler dik olsun: gimbal ufkunu kalibre et','Aynada görünme, açıyı değiştir','Odayı en geniş köşesinden çek'],
+warn:['Hızlı dönüşte rolling shutter eğilmesi','Sarı lamba + gün ışığı karışık ışık grade’i zorlaştırır: ya lambaları kapat ya kabul et']},
+
+{id:'emlak-dis',cat:'Emlak',name:'Dış cephe, gün ışığı',sub:'Bina, bahçe, manzara',
+fps:'25p',sh:'180° · 1/50',iso:'800',t:'T5.6',wb:'5600K',gm:'C-Log 2 · gökyüzü için',
+sensor:'Full Frame 16:9 · 4K',codec:'XF-AVC Intra 10-bit',
+lens:'18 mm cephe · 35 mm detay',nd:'77 mm VND: güneşte T5.6’da ≈7,5 stop, T2.8’de ≈9,5 stop',
+light:'Güneş. Gün batımından önceki son saat en yumuşak ışık.',
+audio:'Gerekmez',sup:'Tripod ya da gimbal',
+exp:'Gökyüzü kırpılmasın; cephe gölgeleri C-Log 2 ile kurtarılır',
+tips:['Güneşin cepheyi önden aydınlattığı saati seç','Polarize filtre camdaki yansımayı ve gökyüzünü değiştirir; istemiyorsan polarizesiz ND kullan'],
+warn:['ND’siz 1/50 tutulamaz; shutter’ı kısmak kesik, titrek hareket verir','Değişken ND en koyu ucunda X deseni yapabilir']},
+
+{id:'endustri',cat:'Endüstriyel',name:'Fabrika ve makine',sub:'Üretim hattı, operatör, kıvılcım',
+fps:'25p · detayda 50p',sh:'180° · 1/50, 50p’de 1/100',iso:'800 · loş holde 6400',t:'T4 · T2.8–T5.6',wb:'Ölç · gri kartla, elle',gm:'C-Log 2',
+sensor:'Full Frame 16:9 · 4K',codec:'XF-AVC Intra 10-bit',
+lens:'18 mm hol · 35 mm operatör · 85 mm detay',nd:'Kapı ve pencere ışığı için VND',
+light:'Hol ışığı genelde yeşil ya da sarı kaçar. Operatör yüzüne Forza 60B II, ürün detayına Ray 360c (prize ihtiyaç var).',
+audio:'Makine seslerini ayrı kaydet: ses tasarımında çok işe yarar',sup:'Gimbal + tripod',
+exp:'Kaynak arkı ve kıvılcım kırpılır, kabul et; operatör yüzü doğru pozlansın',
+tips:['Kıvılcımda 1/50 daha uzun iz bırakır, daha sinematik','Baret, gözlük, iş ayakkabısı: tesisin iş güvenliği kurallarına uy','Logo ve ürünü temiz kadrajla'],
+warn:['Endüstriyel lambalar 50 Hz’de titrer: 1/50 ya da 1/100 dışına çıkma','Ray 360c prizle çalışır: kablo güzergâhını önceden planla']},
+
+{id:'reels',cat:'Sosyal',name:'Reels / dikey içerik',sub:'Yatay ve dikey tek çekimden',
+fps:'25p',sh:'180° · 1/50',iso:'800',t:'T2.8',wb:'5600K · ışığa göre elle',gm:'C-Log 3 · hızlı grade',
+sensor:'A: Full Frame 3:2 open gate, dikeyi sonradan kırp · B: 4K ana + 2. slota 9:16 2K',codec:'A: RAW LT · B: XF-AVC + 1080×1920 ikinci kayıt',
+lens:'35 mm',nd:'Ortama göre',
+light:'Konuya göre ilgili reçeteye bak',audio:'Yaka mikrofonu ya da ortam sesi',sup:'Elde ya da gimbal',
+exp:'C-Log 3 grade’i hızlandırır',
+tips:['Monitörde 9:16 işaretçisini aç','Dikeyde üst ve alt kenara yakın yüz ve yazı koyma (uygulama arayüzü kapatır)','B seçeneği aynı gün teslim için: 1080×1920 hazır gelir'],
+warn:['2K dikey kayıt, open gate’ten kırpılan dikeyden daha düşük çözünürlüklü']},
+
+{id:'gece',cat:'Genel',name:'Gece ve düşük ışık',sub:'Gece dış mekân, loş iç mekân',
+fps:'25p',sh:'180° · 1/50',iso:'6400 · ikinci taban ISO',t:'T1.9 · T2.8’e kadar',wb:'4000K · sokak ışığına göre',gm:'C-Log 3 · gölgede daha az gürültü',
+sensor:'Full Frame 16:9 · 4K',codec:'XF-AVC Intra 10-bit',
+lens:'35 mm',nd:'Gerekmez',
+light:'Mevcut ışık; yüz için Forza 60B II çok düşük güçte',audio:'Ortam sesi',sup:'Tripod ya da gimbal',
+exp:'Gölgeleri hafif yukarıda pozla; gürültüyü kurtarmak sonradan zor',
+tips:['3200–5000 gibi ara değerler yerine 6400 (ikinci taban) genelde daha temizdir','T1.9’da odak çok dar: Nano II ile işaretle'],
+warn:['Sokak lambaları 50 Hz titrer: 1/50']}
+];
+const GEN=['Kartlar kamerada formatlandı, yedek kart çantada','VB99 SE V-mount ve Nano II bataryası (NP-F) dolu','Sistem frekansı 50.00 Hz','Beyaz dengesi Kelvin olarak elle ayarlı','Octopus PL→RF adaptör kilitli, lens oturmuş','Nano II bu lens için kalibre edildi','Monitörde BT.709 görüntü yardımı açık, kayıt Log','Ses seviyesi kulaklıkla test edildi','Tarih, saat ve timecode doğru','Lensler ve 77 mm filtreler temiz','Gimbal bu lensle dengelendi','Çekim izinleri alındı (müşteri, çalışan, hasta yüzleri)'];
+const CATS=['Tümü','Favoriler','Restoran','Klinik','Takı','Emlak','Endüstriyel','Sosyal','Genel'];
+const CELLS=[['fps','Kare hızı'],['sh','Shutter'],['iso','ISO'],['t','Diyafram'],['wb','Beyaz dengesi'],['gm','Gamma']];
+const ROWS=[['lens','Lens'],['nd','ND'],['light','Işık'],['audio','Ses'],['sup','Destek'],['exp','Pozlama']];
+const FIELDS=[['name','Ad',1],['sub','Kısa açıklama',1],['cat','Kategori'],['gm','Gamma'],['fps','Kare hızı'],['sh','Shutter'],['iso','ISO'],['t','Diyafram'],['wb','Beyaz dengesi'],['nd','ND'],['sensor','Sensör / çözünürlük',1],['codec','Kayıt formatı',1],['lens','Lens',1],['light','Işık',2],['audio','Ses',1],['sup','Destek',1],['exp','Pozlama hedefi',1],['tips','Sette kontrol (her satır bir madde)',2],['warn','Dikkat (her satır bir madde)',2]];
+const K='c50-recete-v1',KC='c50-calc-v1',KB='c50-backup-at';
+
+function norm(d){d=d&&typeof d==='object'?d:{};const o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+return{custom:Array.isArray(d.custom)?d.custom.filter(r=>r&&typeof r.id==='string'):[],favs:Array.isArray(d.favs)?d.favs.filter(x=>typeof x==='string'):[],checks:o(d.checks),notes:o(d.notes),gen:Array.isArray(d.gen)?d.gen.filter(n=>Number.isInteger(n)):[]}}
+let S=norm(null);
+try{const l=JSON.parse(localStorage.getItem(K)||'null');if(l)S=norm(l)}catch(e){}
+let C={fps:25,ang:180,hz:50,ssh:100,stl:25,ev:15,iso:800,t:5.6,nsh:50,pre:976,mb:976,gb:512};
+try{Object.assign(C,JSON.parse(localStorage.getItem(KC)||'{}'))}catch(e){}
+const V={view:'list',id:null,cat:'Tümü',q:'',draft:null,back:'list'};
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=()=>S.custom.map(r=>({...r,own:true})).concat(R);
+const find=id=>all().find(r=>r.id===id);
+const sp=s=>{s=String(s||'');const i=s.indexOf(' · ');return i<0?[s||'—','']:[s.slice(0,i),s.slice(i+3)]};
+const lines=a=>Array.isArray(a)?a.map(String).filter(Boolean):String(a||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const nid=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const f1=n=>(Math.round(n*10)/10).toLocaleString('tr-TR',{maximumFractionDigits:1});
+const opt=(v,cur,l)=>`<option value="${v}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`;
+const sync=t=>{document.getElementById('sync').textContent=t};
+
+function vList(){return `<h1>Hangi çekim?</h1>
+<input id="q" type="search" placeholder="Ara: takı, gimbal, 6400…" value="${esc(V.q)}" aria-label="Reçete ara">
+<div class="chips" role="group" aria-label="Kategori">${CATS.map(c=>`<button class="chip" data-cat="${esc(c)}" aria-pressed="${V.cat===c}">${esc(c)}</button>`).join('')}</div>
+<div id="list"></div>
+<button class="btn wide" data-act="new">+ Yeni reçete</button>
+<p class="note">Hazır reçeteler başlangıç ayarıdır: ilk çekimde monitörde doğrula, sonra kopyalayıp kendine göre düzenle.</p>
+<section class="calc bk"><h2>Yedek</h2>
+<p class="note" id="bk-info">${esc(bkInfo())}</p>
+<div class="btns"><button class="btn pri" data-act="exp">Yedeği dışa aktar</button><label class="btn file">Yedekten geri yükle<input id="imp" type="file" accept=".json,application/json"></label></div>
+<div id="bk-msg"></div></section>`}
+function bkInfo(){let t=null;try{t=localStorage.getItem(KB)}catch(e){}
+const mine=S.custom.length,base=`Kendi reçetelerin, notların ve işaretlerin yalnız bu cihazda duruyor (${mine} kendi reçete).`;
+if(!t)return base+' Henüz yedek alınmadı.';const d=new Date(+t),days=Math.floor((Date.now()-d)/864e5);
+return base+` Son yedek: ${d.toLocaleDateString('tr-TR')}${days>=14?` (${days} gün önce, yenisini al)`:''}.`}
+
+function listHTML(){const q=V.q.trim().toLocaleLowerCase('tr');let a=all();
+if(V.cat==='Favoriler')a=a.filter(r=>S.favs.includes(r.id));else if(V.cat!=='Tümü')a=a.filter(r=>r.cat===V.cat);
+if(q)a=a.filter(r=>Object.values(r).flat().join(' ').toLocaleLowerCase('tr').includes(q));
+if(!a.length)return `<p class="empty">${V.cat==='Favoriler'&&!q?'Henüz favori yok. Bir reçeteyi açıp ☆ Favori’ye bas.':'Bu aramada reçete yok.'}</p>`;
+return a.map(r=>`<button class="card" data-open="${esc(r.id)}"><span class="ct"><b>${esc(r.name)}</b>${S.favs.includes(r.id)?'<span class="star" aria-label="Favori">★</span>':''}</span><span class="s">${esc(r.cat)}${r.own?' · benim':''} · ${esc(r.sub)}</span><span class="strip"><span>${esc(sp(r.fps)[0])}</span><span>${esc(sp(r.sh)[0])}</span><span>ISO ${esc(sp(r.iso)[0])}</span><span>${esc(sp(r.t)[0])}</span><span class="g">${esc(sp(r.gm)[0])}</span></span></button>`).join('')}
+
+function vDetail(){const r=find(V.id);if(!r){V.view='list';return vList()}
+const fav=S.favs.includes(r.id),tips=lines(r.tips),warn=lines(r.warn),ck=(S.checks[r.id]||[]).filter(i=>i<tips.length);
+return `<div class="dh"><button class="back" data-act="back">‹ Reçeteler</button><span class="s">${esc(r.cat)}${r.own?' · benim':''}</span></div>
+<h1>${esc(r.name)}</h1><p class="sub">${esc(r.sub)}</p>
+<div class="mon"><div class="mhd"><span class="stby">STBY</span><span>EOS C50 · Vespid 2</span></div>
+<div class="grid">${CELLS.map(([k,l])=>{const[v,n]=sp(r[k]);return `<div class="cell"><small>${l}</small><b>${esc(v)}</b>${n?`<i>${esc(n)}</i>`:''}</div>`}).join('')}</div>
+<div class="mft"><div><span>Sensör</span>${esc(r.sensor||'—')}</div><div><span>Kayıt</span>${esc(r.codec||'—')}</div></div></div>
+<div class="btns"><button class="btn${fav?' on':''}" data-act="fav" aria-pressed="${fav}">${fav?'★ Favoride':'☆ Favori'}</button><button class="btn" data-act="dup">Kopyala ve düzenle</button>${r.own?'<button class="btn" data-act="edit">Düzenle</button><button class="btn" data-act="del">Sil</button>':''}</div>
+<div id="confirm"></div>
+<dl class="rows">${ROWS.filter(([k])=>r[k]).map(([k,l])=>`<div class="row"><dt>${l}</dt><dd>${esc(r[k])}</dd></div>`).join('')}</dl>
+${warn.length?`<h2>Dikkat</h2><ul class="warn">${warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+${tips.length?`<h2>Sette kontrol<span class="cnt" id="cnt">${ck.length} / ${tips.length}</span></h2><div class="checks">${tips.map((t,i)=>`<label><input type="checkbox" data-ck="${i}"${ck.includes(i)?' checked':''}><span>${esc(t)}</span></label>`).join('')}</div><button class="btn" data-act="rck">Sıfırla</button>`:''}
+<h2>Notlarım</h2><textarea id="note" rows="4" placeholder="Bu reçeteyle ilgili kendi notun: hangi müşteri, ne işe yaradı, neyi değiştirdin…">${esc(S.notes[r.id]||'')}</textarea>`}
+
+function vEdit(){const r=V.draft;return `<div class="dh"><button class="back" data-act="cancel">‹ Vazgeç</button></div>
+<h1>${r._new?'Yeni reçete':'Reçeteyi düzenle'}</h1>
+<p class="note">Monitörde büyük görünecek değeri “ · ” ile ayır. Örnek: 50p · 25p kurguda %50 ağır</p>
+<form id="ed" class="form">${FIELDS.map(([k,l,w])=>{const v=Array.isArray(r[k])?r[k].join('\n'):(r[k]||''),id='f-'+k;let inp;
+if(k==='cat')inp=`<select id="${id}">${CATS.slice(2).map(c=>opt(c,v,c)).join('')}</select>`;
+else if(w===2)inp=`<textarea id="${id}" rows="4">${esc(v)}</textarea>`;
+else inp=`<input id="${id}" value="${esc(v)}"${k==='name'?' required':''}>`;
+return `<label class="f${w?' full':''}"><span>${l}</span>${inp}</label>`}).join('')}
+<div class="btns"><button class="btn pri" type="submit">Kaydet</button><button class="btn" type="button" data-act="cancel">Vazgeç</button></div></form>`}
+
+function vCalc(){return `<h1>Hesapla</h1>
+<section class="calc"><h2>Shutter ve lamba titreşimi</h2><div class="ins">
+<label class="f"><span>Kare hızı</span><select id="c-fps">${[24,25,30,50,60,100,120].map(o=>opt(o,C.fps,o+' fps')).join('')}</select></label>
+<label class="f"><span>Shutter açısı (°)</span><input id="c-ang" type="number" inputmode="decimal" min="1" max="360" value="${esc(C.ang)}"></label>
+<label class="f"><span>Şebeke</span><select id="c-hz">${opt(50,C.hz,'50 Hz (Türkiye)')}${opt(60,C.hz,'60 Hz')}</select></label>
+</div><div class="res" id="o-sh"></div></section>
+<section class="calc"><h2>Ağır çekim</h2><div class="ins">
+<label class="f"><span>Çekim fps</span><select id="s-sh">${[48,50,60,100,120,150,180].map(o=>opt(o,C.ssh,o+' fps')).join('')}</select></label>
+<label class="f"><span>Kurgu fps</span><select id="s-tl">${[24,25,30].map(o=>opt(o,C.stl,o+'p')).join('')}</select></label>
+</div><div class="res" id="o-sl"></div></section>
+<section class="calc"><h2>Ne kadar ND lazım?</h2><div class="ins">
+<label class="f"><span>Ortam (yaklaşık)</span><select id="n-ev">${[[15,'Güneşli öğle'],[14,'Hafif bulutlu'],[13,'Kapalı hava'],[12,'Açık gölge'],[10,'Gün batımı sonrası'],[8,'Aydınlık iç mekân']].map(([v,l])=>opt(v,C.ev,l)).join('')}</select></label>
+<label class="f"><span>ISO</span><select id="n-iso">${[800,6400].map(o=>opt(o,C.iso,'ISO '+o)).join('')}</select></label>
+<label class="f"><span>Diyafram</span><select id="n-t">${[1.9,2.8,4,5.6,8,11].map(o=>opt(o,C.t,'T'+o)).join('')}</select></label>
+<label class="f"><span>Shutter</span><select id="n-sh">${[50,100,200].map(o=>opt(o,C.nsh,'1/'+o)).join('')}</select></label>
+</div><div class="res" id="o-nd"></div></section>
+<section class="calc"><h2>Kart süresi</h2><div class="ins">
+<label class="f"><span>Format</span><select id="k-pre">${[[976,'RAW LT · 7K 3:2'],[773,'RAW LT · 7K 16:9'],[1510,'RAW ST · 7K 3:2'],[0,'Özel bitrate']].map(([v,l])=>opt(v,C.pre,l)).join('')}</select></label>
+<label class="f"><span>Bitrate (Mbps)</span><input id="k-mb" type="number" inputmode="numeric" min="1" value="${esc(C.mb)}"></label>
+<label class="f"><span>Kart</span><select id="k-gb">${[256,512,1024].map(o=>opt(o,C.gb,o+' GB')).join('')}</select></label>
+</div><div class="res" id="o-kt"></div></section>`}
+
+function calc(){const el=id=>document.getElementById(id),g=id=>parseFloat(el(id)?.value);if(!el('o-sh'))return;
+const fps=g('c-fps'),hz=g('c-hz');let ang=g('c-ang');if(!(ang>0))ang=180;ang=Math.min(360,ang);
+const spd=fps*360/ang,k=2*hz/spd,safe=k>=0.97&&Math.abs(k-Math.round(k))<0.03,ok=[];
+for(let j=1;j<40;j++){const a=360*fps*j/(2*hz);if(a>360.01)break;ok.push(a)}
+el('o-sh').innerHTML=`1/${f1(spd)}<small>${safe?'<em class="okc">Şebeke ışığında titreşim yok.</em>':'<em class="bad">Şebeke ışığında titreşim riski.</em>'} ${fps} fps’de güvenli açılar: ${ok.length?ok.map(a=>`${f1(a)}° (1/${f1(fps*360/a)})`).join(' · '):'yok; yalnız titreşimsiz LED ya da gün ışığında çek.'}</small>`;
+const ss=g('s-sh'),tl=g('s-tl');
+el('o-sl').innerHTML=`%${f1(tl/ss*100)} hız<small>1 sn gerçek hareket ekranda ${f1(ss/tl)} sn sürer · 180° için shutter 1/${ss*2}${ss>120?' · 2K kayıt; Full Frame modunda açı yaklaşık %12 kırpılır':''}</small>`;
+const ev=g('n-ev'),iso=g('n-iso'),T=g('n-t'),ns=g('n-sh'),st=Math.round((ev+Math.log2(iso/100)-Math.log2(T*T*ns))*2)/2;
+el('o-nd').innerHTML=st>0?`${f1(st)} stop<small>ND ${(st*0.3).toFixed(1).replace('.',',')} kadar. Yaklaşık değer, monitörde doğrula. 77 mm VND tüm Vespid’lere uyar.</small>`:st===0?`ND gerekmez<small>Bu ayarla pozlama yaklaşık tam.</small>`:`ND gerekmez<small>${f1(-st)} stop ışık eksik: ışık ekle, diyaframı aç ya da ISO 6400’e geç.</small>`;
+const mb=g('k-mb'),gb=g('k-gb');
+el('o-kt').innerHTML=mb>0?`≈${Math.round(gb*8000/mb/60*0.93)} dk<small>${gb} GB kart, ${f1(mb)} Mbps. Canon’un 512 GB sürelerine (RAW LT 3:2 ≈65 dk, RAW ST ≈42 dk) göre ayarlı hesap. XF-AVC bitrate’ini kameranın kayıt menüsünden oku.</small>`:'—';
+C={fps,ang,hz,ssh:ss,stl:tl,ev,iso,t:T,nsh:ns,pre:g('k-pre'),mb,gb};try{localStorage.setItem(KC,JSON.stringify(C))}catch(e){}}
+
+function vCheck(){const n=S.gen.filter(i=>i<GEN.length).length;return `<h1>Çekim öncesi</h1>
+<div class="prog"><b>${n} / ${GEN.length}</b><div class="bar"><i style="width:${n/GEN.length*100}%"></i></div></div>
+<div class="checks">${GEN.map((t,i)=>`<label><input type="checkbox" data-gen="${i}"${S.gen.includes(i)?' checked':''}><span>${esc(t)}</span></label>`).join('')}</div>
+<div class="btns"><button class="btn" data-act="rgen">Listeyi sıfırla</button></div>`}
+
+let deferred=false;
+const typing=()=>{const a=document.activeElement;return a&&app.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox'};
+function render(remote){if(remote&&typing()){deferred=true;return}
+const v=V.view;app.innerHTML=v==='detail'?vDetail():v==='edit'?vEdit():v==='calc'?vCalc():v==='check'?vCheck():vList();
+if(V.view==='list')document.getElementById('list').innerHTML=listHTML();
+if(V.view==='calc')calc();
+const tab=['list','detail','edit'].includes(V.view)?'list':V.view;
+for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-current',String(b.dataset.tab===tab))}
+app.addEventListener('focusout',()=>setTimeout(()=>{if(deferred&&!typing()){deferred=false;render()}},0));
+
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){sync('Kaydedilemedi: depolama dolu ya da kapalı')}}
+const bkMsg=h=>{const m=document.getElementById('bk-msg');if(m)m.innerHTML=h};
+function bkDone(){try{localStorage.setItem(KB,String(Date.now()))}catch(e){}const i=document.getElementById('bk-info');if(i)i.textContent=bkInfo();bkMsg('<p class="note">Yedek hazır. iPhone’da “Dosyalar’a Kaydet” seç ya da kendine WhatsApp/e-posta ile gönder.</p>')}
+async function exportBk(){const d=new Date(),p=n=>String(n).padStart(2,'0'),name=`c50-recete-yedek-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;
+const file=new File([JSON.stringify({app:'c50-recete',v:1,at:d.getTime(),state:S},null,1)],name,{type:'application/json'});
+try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'C50 reçete yedeği'});bkDone();return}}catch(e){if(e&&e.name==='AbortError')return}
+const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);bkDone()}
+async function importBk(f){try{const d=JSON.parse(await f.text());if(!d||typeof d!=='object')throw 0;const st=norm(d.state||d);
+V.imp=st;bkMsg(`<div class="conf"><span>Yedekte ${st.custom.length} kendi reçete, ${st.favs.length} favori, ${Object.keys(st.notes).length} not var. Bu cihazdakiler bununla değiştirilsin mi?</span><button class="btn pri" data-act="impok">Evet, geri yükle</button><button class="btn" data-act="impno">Vazgeç</button></div>`)}
+catch(e){bkMsg('<p class="note">Bu dosya okunamadı. C50 Reçete’den alınmış bir .json yedeği seç.</p>')}}
+
+app.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-cat],[data-act]');if(!t)return;
+if(t.dataset.open){V.view='detail';V.id=t.dataset.open;render();scrollTo(0,0);return}
+if(t.dataset.cat){V.cat=t.dataset.cat;for(const c of app.querySelectorAll('.chip'))c.setAttribute('aria-pressed',String(c===t));document.getElementById('list').innerHTML=listHTML();return}
+const a=t.dataset.act,r=find(V.id);
+if(a==='back'){V.view='list';render();scrollTo(0,0)}
+else if(a==='fav'&&r){S.favs=S.favs.includes(r.id)?S.favs.filter(x=>x!==r.id):S.favs.concat(r.id);save();render()}
+else if(a==='dup'&&r){const c=JSON.parse(JSON.stringify(r));delete c.own;c.id=nid();c.name=r.name+' (kopya)';c._new=true;V.draft=c;V.back='detail';V.view='edit';render();scrollTo(0,0)}
+else if(a==='edit'&&r){V.draft=JSON.parse(JSON.stringify(S.custom.find(x=>x.id===r.id)||r));V.back='detail';V.view='edit';render();scrollTo(0,0)}
+else if(a==='new'){V.draft={id:nid(),_new:true,name:'',cat:'Genel',sub:'',fps:'25p',sh:'180° · 1/50',iso:'800',t:'T2.8',wb:'5600K',gm:'C-Log 3',tips:[],warn:[]};V.back='list';V.view='edit';render();scrollTo(0,0)}
+else if(a==='del')document.getElementById('confirm').innerHTML='<div class="conf"><span>Bu reçete silinsin mi? Notları ve kontrol işaretleri de silinir.</span><button class="btn pri" data-act="delok">Evet, sil</button><button class="btn" data-act="delno">Vazgeç</button></div>';
+else if(a==='delok'){S.custom=S.custom.filter(x=>x.id!==V.id);S.favs=S.favs.filter(x=>x!==V.id);delete S.checks[V.id];delete S.notes[V.id];save();V.view='list';render();scrollTo(0,0)}
+else if(a==='delno')document.getElementById('confirm').innerHTML='';
+else if(a==='cancel'){V.view=V.back==='detail'&&find(V.id)?'detail':'list';V.draft=null;render();scrollTo(0,0)}
+else if(a==='rck'){delete S.checks[V.id];save();render()}
+else if(a==='rgen'){S.gen=[];save();render()}
+else if(a==='exp')exportBk();
+else if(a==='impok'&&V.imp){S=V.imp;V.imp=null;save();render();bkMsg('<p class="note">Yedek geri yüklendi.</p>')}
+else if(a==='impno'){V.imp=null;bkMsg('');const f=document.getElementById('imp');if(f)f.value=''}});
+
+app.addEventListener('change',e=>{const t=e.target;
+if(t.dataset.ck!==undefined){const i=+t.dataset.ck,r=find(V.id);let a=(S.checks[V.id]||[]).filter(x=>x!==i);if(t.checked)a.push(i);S.checks[V.id]=a;save();
+const n=lines(r&&r.tips).length,c=document.getElementById('cnt');if(c)c.textContent=`${a.filter(x=>x<n).length} / ${n}`;return}
+if(t.dataset.gen!==undefined){const i=+t.dataset.gen;S.gen=S.gen.filter(x=>x!==i);if(t.checked)S.gen.push(i);save();
+const n=S.gen.filter(x=>x<GEN.length).length;app.querySelector('.prog b').textContent=`${n} / ${GEN.length}`;app.querySelector('.bar i').style.width=n/GEN.length*100+'%';return}
+if(t.id==='imp'){if(t.files&&t.files[0])importBk(t.files[0]);return}
+if(t.id==='k-pre'&&+t.value)document.getElementById('k-mb').value=t.value;
+if(V.view==='calc')calc()});
+
+app.addEventListener('input',e=>{const t=e.target;
+if(t.id==='q'){V.q=t.value;document.getElementById('list').innerHTML=listHTML()}
+else if(t.id==='note'){if(t.value)S.notes[V.id]=t.value;else delete S.notes[V.id];save()}
+else if(V.view==='calc'&&t.id==='k-mb'){const p=document.getElementById('k-pre');if(p&&+p.value&&+p.value!==+t.value)p.value='0';calc()}
+else if(V.view==='calc')calc()});
+
+app.addEventListener('submit',e=>{e.preventDefault();const d=V.draft;if(!d)return;const o={id:d.id};
+for(const[k]of FIELDS){const el=document.getElementById('f-'+k),v=el?el.value.trim():'';o[k]=k==='tips'||k==='warn'?lines(v):v}
+if(!o.name){document.getElementById('f-name').focus();return}
+const i=S.custom.findIndex(x=>x.id===o.id);if(i>=0)S.custom[i]=o;else S.custom.unshift(o);
+save();V.id=o.id;V.view='detail';V.draft=null;render();scrollTo(0,0)});
+
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;V.view=b.dataset.tab;render();scrollTo(0,0)});
+
+render();
+sync('Bu cihazda kayıtlı');
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+let reloading=false;const hadCtl=!!navigator.serviceWorker.controller;
+navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloading)return;reloading=true;location.reload()});
+const showUpd=w=>{if(document.querySelector('.upd'))return;const b=document.createElement('div');b.className='upd';b.innerHTML='<span>Yeni sürüm hazır</span><button class="btn">Güncelle</button>';b.querySelector('button').addEventListener('click',()=>w.postMessage('skip'));document.body.appendChild(b)};
+navigator.serviceWorker.register('sw.js').then(reg=>{
+if(reg.waiting&&navigator.serviceWorker.controller)showUpd(reg.waiting);
+reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showUpd(w)})});
+navigator.serviceWorker.ready.then(()=>sync('Bu cihazda kayıtlı · internetsiz çalışır'));
+reg.update().catch(()=>{})}).catch(()=>{})}
+}
+</script>
+</body>
+</html>
