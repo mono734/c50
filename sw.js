@@ -1,6 +1,6 @@
 // C50 Reçete — çevrimdışı önbellek
 // Uygulamayı güncellediğinde aşağıdaki sürümü bir artır (v2, v3...).
-const CACHE = 'c50-recete-v4';
+const CACHE = 'c50-recete-v5';
 const FILES = [
   './',
   './index.html',

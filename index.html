@@ -52,9 +52,10 @@ input,select,textarea{width:100%;background:var(--panel);border:1px solid var(--
 .rec{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 28%,transparent);animation:blink 2.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.35}}
 .sync{font-size:13px;color:var(--mut);text-align:right}
-main{max-width:760px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+main{max-width:760px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(116px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#111215;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs button{position:relative;background:none;border:0;min-height:58px;color:var(--mut);font:600 16px 'Barlow Condensed',sans-serif;cursor:pointer;padding:0 2px}
+.tabs button{position:relative;background:none;border:0;min-height:60px;color:var(--mut);font:600 14px 'Barlow Condensed',sans-serif;cursor:pointer;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tabs button[aria-current=true]{color:var(--ink)}
 .tabs button[aria-current=true]::before{content:'';position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--red)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px;scrollbar-width:none}
@@ -124,6 +125,18 @@ main{max-width:760px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-rig
 .num.ray{background:var(--red);color:#fff}
 .num.forza{background:var(--blue);color:#0d0e10}
 .legend b{display:block}
+.camb{background:#050506;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.camb small{display:block;color:var(--mut);font-size:13px}.camb b{display:block;font:700 22px/1.15 'Barlow Condensed',sans-serif}.camb span{color:#cfcdc6;font-size:15px}
+.legend .tag{white-space:normal}.legend .num{color:var(--bg)}.legend .num.ray{color:#fff}
+.tt{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fav{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--mut);font-size:22px;cursor:pointer;margin-top:6px}
+.fav.on{color:var(--yel);border-color:color-mix(in srgb,var(--yel) 40%,var(--line))}
+.pill{font-size:13px;padding:4px 11px;border-radius:20px;background:var(--panel);border:1px solid var(--line);color:#cfcdc6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.seg{position:sticky;top:calc(52px + env(safe-area-inset-top,0px));z-index:4;display:flex;gap:2px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:13px;padding:4px;margin:16px 0 4px}
+.seg button{flex:1;min-height:40px;border:0;background:none;color:var(--mut);font:600 16px 'Barlow Condensed',sans-serif;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#2a2d33;color:var(--ink)}
+.segb{padding-top:10px}.segb>h2:first-child{margin-top:8px}
+.s2{display:block;color:#6f727a;font-size:13px;margin-top:2px}
 .camb{background:#050506;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
 .camb small{display:block;color:var(--mut);font-size:13px}.camb b{display:block;font:700 22px/1.15 'Barlow Condensed',sans-serif}.camb span{color:#cfcdc6;font-size:15px}
 .legend .tag{white-space:normal}
@@ -191,251 +204,334 @@ td.n sup{color:var(--red);font-size:10px;margin-left:2px}
 </style>
 
 <nav class="tabs" aria-label="Bölümler">
-<button data-tab="list" aria-current="true">Reçeteler</button>
-<button data-tab="kayit" aria-current="false">Kayıt</button>
-<button data-tab="tools" aria-current="false">Araçlar</button>
-<button data-tab="plan" aria-current="false">Plan</button>
-<button data-tab="check" aria-current="false">Kontrol</button>
+<button data-tab="list" aria-current="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Reçeteler</button>
+<button data-tab="kayit" aria-current="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg>Kayıt</button>
+<button data-tab="tools" aria-current="false"><svg viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Araçlar</button>
+<button data-tab="plan" aria-current="false"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Plan</button>
+<button data-tab="check" aria-current="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>Kontrol</button>
 </nav>
 <script>
 {
-// ---- Kayıt önerisi kısaltması: fmt, smp, res, mode, fr, br (Mbps), raw (kart süresi katsayısı), note
+// ---- Kayıt önerisi kısaltmaları
 const XI=(fr,br,note)=>({fmt:'XF-AVC Intra',ext:'.MXF',smp:'4:2:2 10-bit',res:'3840×2160 UHD',mode:'Full Frame 16:9',fr,br,note});
-const RAWLT_OG={fmt:'Cinema RAW Light LT',ext:'.CRM',smp:'12-bit RAW',res:'6960×4640',mode:'Open Gate 3:2',fr:'25P',br:976,raw:1};
+const RAWOG=note=>({fmt:'Cinema RAW Light LT',ext:'.CRM',smp:'12-bit RAW',res:'6960×4640',mode:'Open Gate 3:2',fr:'25P',br:976,raw:1,note});
+const VCROP={fmt:'Dikey kırpma kaydı',ext:'.MP4',smp:'2K',res:'1080×1920',mode:'Aynı anda 2. karta',fr:'25P',br:0,note:'Reels için hazır dikey kopya. Bitrate’i kamera seçiyor; 2. karta SD takabilirsin.'};
+const CATS=['Tümü','Favoriler','Restoran','Kafe ve pastane','Klinik','Takı','Ürün','Emlak','Endüstriyel','Etkinlik','Sosyal','Genel'];
+
 const R=[
-{id:'base',cat:'Genel',name:'C50 temel kurulum',sub:'Her çekimin başlangıç noktası',
-fps:'25p · 50.00 Hz sistem',sh:'180° · 1/50',iso:'800 · Log/RAW taban ISO',t:'T2.8',wb:'5600K · elle, ışığa eşle',gm:'C-Log 3 · zor kontrastta C-Log 2',
-rec:[XI('25P',375,'Grade payı bol, her bilgisayarda akıcı. 512 GB’ta uzun kayıt.'),
-{fmt:'XF-HEVC S Long GOP',ext:'.MP4',smp:'4:2:2 10-bit',res:'3840×2160 UHD',mode:'Full Frame 16:9',fr:'25P',br:135,note:'Uzun etkinlik, röportaj: dosya küçük. Kurguda bilgisayarı daha çok yorar.'}],
-L:{items:[{t:'ray',a:315,d:1.4,lbl:'Ray 360c + softbox',set:'Ana ışık · %40 · 5600K · 45° sol, göz hizasının biraz üstü'},
-{t:'refl',a:55,d:0.9,lbl:'Beyaz reflektör',set:'Sağ önde, gölgeleri yumuşatır'},
-{t:'forza',a:150,d:1.7,lbl:'Forza 60B II',set:'Arka ışık · %25 · 5600K · sağ arkadan saç ve omuza'}],
-tips:['Önce ışıksız bak: mevcut ışık ne veriyor, sonra eksik olanı ekle','Ray ile Forza aynı Kelvin’de olsun, kamera da aynı Kelvin’de']},
-lens:'35 mm ile başla; 18 mm geniş, 85 mm detay',nd:'C50’de dahili ND yok. Vespid’lerin hepsi 77 mm: tek VND üçüne de uyar.',
-audio:'48 kHz / 24-bit, tepeler −12 dB civarı, kulaklıkla dinle',sup:'Tripod',
-exp:'%18 gri: C-Log 3’te 34,3 IRE, C-Log 2’de 39,8 IRE (Araçlar > Pozlama)',
-tips:['Sistem frekansı 50.00 Hz (Türkiye şebekesi 50 Hz)','Beyaz dengesi Kelvin olarak elle','Vespid manuel: odak Nano II ile, lens değişince yeniden kalibre','Kayıt Log, monitör BT.709 görüntü yardımıyla'],
-warn:['Dahili ND yok: dış mekânda VND olmadan 180° shutter tutulamaz','Lamba titreşimi: 50 Hz ışıkta güvenli shutter 1/50 ve 1/100 (Araçlar)']},
+{id:'base',cat:'Genel',subj:'person',name:'C50 temel kurulum',sub:'Her çekime buradan başla',
+fps:'25p · 50.00 Hz sistemde',sh:'180° · 1/50',iso:'800 · Log’da taban ISO',t:'T2.8',wb:'5600K · elle, ışığa göre',gm:'C-Log 3 · çok kontrastlı sahnede C-Log 2',
+rec:[XI('25P',375,'Günlük işler için en dengeli seçim: renk düzeltmeye pay bırakır, kurguda akıcı oynar, 512 GB kartta 3 saat gider.'),
+{fmt:'XF-HEVC S Long GOP',ext:'.MP4',smp:'4:2:2 10-bit',res:'3840×2160 UHD',mode:'Full Frame 16:9',fr:'25P',br:135,note:'Uzun etkinlik ve röportaj için. Dosyalar küçük ama kurguda bilgisayarı daha çok yorar.'}],
+L:{cam:{lens:'Vespid 35 mm',t:'T2.8',h:'Göz hizasında, kişiden 1,5–2 m uzakta'},
+when:['Göğüs plan için 35 mm, T2.8','Yakın plan için 85 mm takarsın; ışıklara dokunmazsın','Geniş plan için 18 mm; Forza kadraja girmesin'],
+items:[{t:'ray',a:315,d:1.4,lbl:'Ray 360c + softbox',txt:'Asıl ışık. Kişinin soluna 45° açıyla koy, başının biraz üstünden aşağı baksın. Güç %40, renk 5600K.',h:'Göz hizasının 30–50 cm üstü'},
+{t:'refl',a:55,d:0.9,lbl:'Beyaz reflektör',txt:'Kişinin sağ önünde tut. Yüzün gölgede kalan tarafını yumuşatır.',h:'Göğüs hizası'},
+{t:'forza',a:150,d:1.7,lbl:'Forza 60B II',txt:'Sağ arkadan saça ve omza vursun; kişiyi arka plandan ayırır. Güç %25, renk 5600K.',h:'Başın üstü, 1,8–2 m'}],
+tips:['Önce hiç ışık açmadan bak: ortam ne veriyor, eksik olanı ekle','Ray, Forza ve kamera aynı Kelvin’de olsun']},
+lens:'35 mm ile başla; geniş için 18 mm, detay için 85 mm',nd:'C50’de dahili ND yok. Üç Vespid’in de filtre çapı 77 mm: tek bir VND hepsine olur.',
+audio:'48 kHz, 24-bit kaydet. Konuşmanın en yüksek yeri −12 dB civarında kalsın, kulaklıkla dinle.',sup:'Tripod',
+exp:'Gri kart C-Log 3’te 34 IRE, C-Log 2’de 40 IRE civarında olmalı (Araçlar > Pozlama).',
+tips:['Sistem frekansı 50.00 Hz olsun (Türkiye’de elektrik 50 Hz)','Beyaz dengesini Kelvin olarak elle gir','Vespid’ler manuel: odağı Nano II ile çek, lens değişince Nano II’yi yeniden kalibre et','Kayıt Log’da, monitörde BT.709 görüntü yardımı açık'],
+warn:['Dahili ND yok: dışarıda VND takmazsan 180° shutter’ı tutamazsın','Lambalar 50 Hz’de çalışır: shutter’ı 1/50 ya da 1/100’de tut, yoksa ışık görüntüde titrer']},
 
-{id:'rest-tabak',cat:'Restoran',name:'Tabak ve ürün hero',sub:'Yemek yakın plan, buhar, doku',
-fps:'25p',sh:'180° · 1/50',iso:'800',t:'T2.8 · T4’e kadar kıs',wb:'3600K · mekân ışığına eşle',gm:'C-Log 3',
-rec:[XI('25P',375,'Ana kayıt. Yakın planda doku ve renk için Intra.'),
-{fmt:'Dikey kırpma kaydı',ext:'.MP4',smp:'2K',res:'1080×1920',mode:'Aynı anda 2. slota',fr:'25P',br:0,note:'Reels için hazır dikey kopya. Bitrate’i kamera belirler; 2. slota SD takılabilir.'}],
-L:{items:[{t:'ray',a:205,d:1.0,lbl:'Ray 360c + softbox',set:'Ana ışık · %40 · 3600K · arkadan sol çapraz, 45° yukarıdan: buhar ve doku'},
-{t:'refl',a:20,d:0.45,lbl:'Beyaz reflektör',set:'Önden sağ: tabağın ön yüzünü açar'},
-{t:'flag',a:285,d:0.6,lbl:'Siyah bayrak',set:'Sol yanda: kontrast ve derinlik'},
-{t:'forza',a:150,d:1.2,lbl:'Forza 60B II (isteğe bağlı)',set:'Kenar ışığı · %15–20 · 3600K · sağ arkadan, reflektörlü'}],
-tips:['Arka plan koyu kalsın: buhar ancak koyu fonda görünür','Işık arkadan geldiği için lense parlama yapabilir: lensin üstüne bayrak ya da el gölgesi']},
-lens:'85 mm detay · 35 mm tabak ve masa',nd:'Gerekmez',
-audio:'Cızırtı, kesme, dökme seslerini kamera mikrofonuyla ayrıca kaydet',sup:'Tripod + slider, yavaş itme',
-exp:'Tabak ve sos parlamaları dışında zebra görünmesin',
-tips:['Hero tabak için yedek tabak iste; yemek birkaç dakikada söner','Çatal-bıçak ve tabak kenarında kamera yansıması var mı bak'],
-warn:['Kadrajda mekân lambası varsa 1/50 dışına çıkma (titreşim)']},
+{id:'rest-tabak',cat:'Restoran',subj:'table',name:'Tabak ve ürün hero',sub:'Yemeğin yakın planı, buharı, dokusu',
+fps:'25p',sh:'180° · 1/50',iso:'800',t:'T2.8 · gerekirse T4',wb:'3600K · mekânın ışığına göre',gm:'C-Log 3',
+rec:[XI('25P',375,'Ana kayıt. Yakın planda doku ve renk bozulmasın diye Intra.'),VCROP],
+L:{cam:{lens:'Vespid 85 mm',t:'T2.8',h:'Masadan 30–40 cm yukarıda, tabağa 25–45° eğik'},
+when:['Doku ve buhar için 85 mm, T2.8','Tabak ve masa birlikte için 35 mm, T4','Tepeden çekim için 35 mm, kamera dik aşağı; Ray’i tabağın üstüne yaklaştır'],
+items:[{t:'ray',a:205,d:1.0,lbl:'Ray 360c + softbox',txt:'Asıl ışık. Tabağın arkasına, sol çapraza koy; yukarıdan tabağa baksın. Buharı ve dokuyu bu ışık ortaya çıkarır. Güç %40, renk 3600K.',h:'Masadan 60–80 cm yukarı'},
+{t:'refl',a:20,d:0.45,lbl:'Beyaz reflektör',txt:'Tabağın sağ önünde tut. Tabağın ön yüzündeki gölgeyi açar.',h:'Masa hizası'},
+{t:'flag',a:285,d:0.6,lbl:'Siyah bayrak',txt:'Tabağın soluna dik koy. Işığın oraya taşmasını keser, görüntü daha derin olur.',h:'Masa hizası'},
+{t:'forza',a:150,d:1.2,lbl:'Forza 60B II',txt:'İstersen ekle: sağ arkadan tabağın kenarına ince bir parlaklık verir. Güç %15–20, renk 3600K.',h:'Masadan 30–40 cm yukarı'}],
+tips:['Arka plan koyu kalsın: buhar ancak koyu fonda görünür','Işık arkadan geldiği için lense parlama yapabilir; lensin üstüne bayrak ya da elinle gölge yap']},
+lens:'Detay için 85 mm, tabak ve masa için 35 mm',nd:'Gerekmez',
+audio:'Cızırtı, kesme ve dökme seslerini kamera mikrofonuyla ayrıca kaydet; kurguda çok işe yarar.',sup:'Tripod ve slider, yavaş bir itme hareketi',
+exp:'Tabaktaki parlak noktalar dışında zebra görünmesin.',
+tips:['Hero tabak için yedek tabak iste; yemek birkaç dakikada söner','Çatal, bıçak ve tabak kenarında kameranın yansıması var mı bak'],
+warn:['Mekânın lambası görüntüye giriyorsa shutter’ı 1/50’de tut; başka değerde lamba titrer']},
 
-{id:'rest-mekan',cat:'Restoran',name:'Mekân ve atmosfer',sub:'Akşam ambiyansı, gimbal ile dolaşma',
-fps:'50p · 25p kurguda %50 ağır',sh:'180° · 1/100',iso:'800 · çok loşsa 6400',t:'T2.8 · gerekirse T1.9',wb:'3800K · sıcaklık kalsın',gm:'C-Log 2 · lambalar için geniş aralık',
-rec:[XI('50P',500,'50P’de en hafif Intra seviyesi; 600 Mbps altı olduğu için SD de olur.'),
-{fmt:'XF-AVC Long GOP',ext:'.MXF',smp:'4:2:2 10-bit',res:'3840×2160 UHD',mode:'Full Frame 16:9',fr:'50P',br:250,note:'Uzun dolaşma çekimlerinde kart dostu.'}],
-L:{items:[{t:'prac',a:200,d:2.6,lbl:'Mekân lambaları',set:'Ana ışık: olduğu gibi bırak'},
-{t:'prac',a:130,d:3.0,lbl:'Mekân lambaları',set:''},
-{t:'forza',a:300,d:2.3,lbl:'Forza 60B II + softbox',set:'Dolgu · %20–30 · 3200K · gizli köşeden masa ve yüzlere'},
-{t:'diff',a:300,d:1.5,lbl:'Difüzör çerçeve',set:'Softbox yoksa Forza’nın önüne'}],
-tips:['Ray 360c genelde gereksiz: mekânın kendi ışığını bozmasın','Forza’yı pille çalıştır (NP-F ya da V-mount), kablo görünmesin']},
+{id:'rest-mekan',cat:'Restoran',subj:'person',name:'Mekân ve atmosfer',sub:'Akşam havası, gimbal ile dolaşma',
+fps:'50p · 25p kurguda %50 yavaş',sh:'180° · 1/100',iso:'800 · çok karanlıksa 6400',t:'T2.8 · gerekirse T1.9',wb:'3800K · sıcaklığı kalsın',gm:'C-Log 2 · lambalar patlamasın',
+rec:[XI('50P',500,'50P’de en hafif Intra seviyesi. 600 Mbps’in altında olduğu için SD karta da yazar.'),
+{fmt:'XF-AVC Long GOP',ext:'.MXF',smp:'4:2:2 10-bit',res:'3840×2160 UHD',mode:'Full Frame 16:9',fr:'50P',br:250,note:'Uzun dolaşma çekimlerinde kart daha geç dolar.'}],
+L:{cam:{lens:'Vespid 18 mm',t:'T2.8',h:'Göğüs hizasında, gimbalde'},
+when:['Girişte ve dolaşırken 18 mm, gimbal','Masa detayında 35 mm; Forza’yı masaya çevir'],
+items:[{t:'prac',a:200,d:2.6,lbl:'Mekânın lambaları',txt:'Asıl ışık bunlar. Olduğu gibi bırak, kapatma.'},
+{t:'prac',a:130,d:3.0,lbl:'Mekânın lambaları',txt:''},
+{t:'forza',a:300,d:2.3,lbl:'Forza 60B II + softbox',txt:'Gizli bir köşeden masaya ve yüzlere hafif dolgu. Güç %20–30, renk 3200K. Pille çalıştır, kablo görünmesin.',h:'Başın üstü, 2 m, aşağı bakar'},
+{t:'diff',a:300,d:1.5,lbl:'Difüzör',txt:'Softbox takamıyorsan Forza’nın önüne koy; ışık sertleşmesin.',h:'Forza ile aynı yükseklik'}],
+tips:['Ray 360c’ye genelde gerek yok; mekânın kendi havasını bozar']},
 lens:'18 mm',nd:'Gerekmez',
-audio:'30 sn ortam sesi (room tone) ayrı kaydet',sup:'DJI RS 4 gimbal',
-exp:'Lambalar (pratik ışıklar) patlayabilir, yüzler ve masa doğru pozlansın',
-tips:['ISO’da ara değer yerine iki tabandan birini seç: 800 ya da 6400','18 mm takınca gimbali yeniden dengele','Kadraja giren müşterilerden izin al'],
-warn:['50p’de yalnız 1/100 titreşimsiz; 1/120 gibi değerler lambaları titretir','Hızlı pan yapma: rolling shutter eğilmesi']},
+audio:'30 saniye ortam sesi (room tone) kaydet; kurgudaki boşlukları bununla doldurursun.',sup:'DJI RS 4 gimbal',
+exp:'Lambalar biraz patlayabilir; önemli olan yüzlerin ve masanın doğru pozlanması.',
+tips:['ISO’da 800 ya da 6400 seç; 2000–5000 gibi ara değerler daha gürültülü olur','18 mm takınca gimbali yeniden dengele','Kadraja giren müşterilerden izin al'],
+warn:['50p’de lambalar yalnız 1/100’de titremez; 1/120 gibi değerler titretir','Hızlı pan yapma: C50’nin sensörü hızlı harekette görüntüyü eğer']},
 
-{id:'slowmo',cat:'Restoran',name:'Ağır çekim',sub:'Dökme, sos, serpme, sıvı ve parçacık',
-fps:'S&F 100 · 25p kurguda %25',sh:'180° · 1/200, yalnız titreşimsiz ışıkta',iso:'800',t:'T2.8',wb:'5600K · ışıklara eşle',gm:'C-Log 3',
-rec:[{fmt:'XF-AVC Intra · Slow & Fast',ext:'.MXF',smp:'4:2:2 10-bit',res:'3840×2160 UHD',mode:'Full Frame 16:9',fr:'100 fps → 25P',br:0,note:'4K’da en fazla 120 fps. S&F’de bitrate’i kamera belirler: CFexpress kullan. Proxy kaydı 60 fps üstünde çalışmaz.'},
-{fmt:'XF-AVC Intra · Slow & Fast',ext:'.MXF',smp:'4:2:2 10-bit',res:'1920×1080 HD',mode:'Full Frame (≈%12 kırpma)',fr:'180 fps → 25P',br:0,note:'%14 hız, çok ağır. 2K/HD olduğu için yalnız kısa kesmelerde kullan.'}],
-L:{items:[{t:'ray',a:180,d:1.6,lbl:'Ray 360c (reflektörlü)',set:'Arka ışık · %80–100 · 5600K · difüzörün arkasından'},
-{t:'diff',a:180,d:0.7,lbl:'Difüzör çerçeve',set:'Ürünün 60–70 cm arkasında: parlak, yumuşak fon; sıvı bununla parlar'},
-{t:'flag',a:90,d:0.5,lbl:'Siyah bayrak',set:'Sağda: sıvının kenarına koyu çizgi'},
-{t:'flag',a:270,d:0.5,lbl:'Siyah bayrak',set:'Solda: aynı iş, simetrik'},
-{t:'forza',a:30,d:1.0,lbl:'Forza 60B II + softbox',set:'Ön ışık · %40–60 · 5600K · önden sağ: ürün yüzüne ve etikete'}],
-tips:['1/200 çok ışık ister: Ray’i tam güce yakın, difüzöre yakın kullan','Ray prize bağlı çalışır (5 m kablo): yeri buna göre seç']},
+{id:'slowmo',cat:'Restoran',subj:'table',name:'Ağır çekim',sub:'Dökme, sos, serpme: sıvı ve parçacık',
+fps:'S&F 100 · 25p kurguda %25 hız',sh:'180° · 1/200 · yalnız LED ışıkla',iso:'800',t:'T2.8',wb:'5600K · ışıklara göre',gm:'C-Log 3',
+rec:[{fmt:'XF-AVC Intra · Slow & Fast',ext:'.MXF',smp:'4:2:2 10-bit',res:'3840×2160 UHD',mode:'Full Frame 16:9',fr:'100 fps → 25P',br:0,note:'4K’da en fazla 120 fps. S&F’de bitrate’i kamera seçer, CFexpress kullan. 60 fps üstünde proxy kaydı çalışmaz.'},
+{fmt:'XF-AVC Intra · Slow & Fast',ext:'.MXF',smp:'4:2:2 10-bit',res:'1920×1080 HD',mode:'Full Frame (≈%12 kırpılır)',fr:'180 fps → 25P',br:0,note:'%14 hız, çok yavaş. Çözünürlük HD olduğu için sadece kısa kesmelerde kullan.'}],
+L:{cam:{lens:'Vespid 85 mm',t:'T2.8',h:'Ürünle aynı hizada, tripodda'},
+when:['Dökme ve sıçrama için 85 mm, 100 fps','Daha yavaş istersen 2K 180 fps; ışık aynı kalır'],
+items:[{t:'ray',a:180,d:1.6,lbl:'Ray 360c',txt:'Difüzörün arkasından tam güce yakın ver. Sıvı arkadan ışık alınca parlar. Güç %80–100, renk 5600K.',h:'Ürün hizası'},
+{t:'diff',a:180,d:0.7,lbl:'Difüzör',txt:'Ürünün 60–70 cm arkasına koy. Arkada parlak, yumuşak bir fon oluşturur.',h:'Kadrajın tamamını kaplasın'},
+{t:'flag',a:90,d:0.5,lbl:'Siyah bayrak',txt:'Sağa dik koy. Sıvının kenarına koyu bir çizgi çizer, şekli belirginleşir.',h:'Ürün hizası'},
+{t:'flag',a:270,d:0.5,lbl:'Siyah bayrak',txt:'Sola da aynısını koy.',h:'Ürün hizası'},
+{t:'forza',a:30,d:1.0,lbl:'Forza 60B II + softbox',txt:'Sağ önden ürünün yüzüne ve etiketine. Güç %40–60, renk 5600K.',h:'Ürünün 30 cm üstü'}],
+tips:['1/200 çok ışık ister: Ray’i difüzöre yaklaştır','Ray prizle çalışır (5 m kablo): yerini buna göre seç']},
 lens:'85 mm',nd:'Gerekmez',
-audio:'S&F’de ses kaydı olmayabilir; sesi ayrı kaydet',sup:'Tripod, sabit kadraj',
-exp:'Sıvının parlak kenarı kırpılabilir, ürün doğru pozlansın',
-tips:['Odak noktasını önceden işaretle (Nano II A-B)','Dökmeyi önce prova et, sonra kayda bas'],
-warn:['Kadrajda mekân lambası varsa 1/200 titrer: 1/100 (360°) kullan','Yüksek fps’te ışık yetmezse ISO’yu ara değere çekme, ışık ekle']},
+audio:'S&F modunda ses kaydı olmayabilir; sesi ayrıca kaydet.',sup:'Tripod, sabit kadraj',
+exp:'Sıvının parlak kenarı biraz patlayabilir; ürünün kendisi doğru pozlansın.',
+tips:['Odak noktasını önceden işaretle (Nano II’de A-B)','Dökmeyi önce prova et, sonra kayda bas'],
+warn:['Mekânın lambası kadraja giriyorsa 1/200’de titrer; o zaman 1/100 (360°) kullan','Işık yetmezse ISO’yu artırma, ışığı yaklaştır']},
 
-{id:'klinik-roportaj',cat:'Klinik',name:'Hekim anlatımı / röportaj',sub:'Kameraya konuşan kişi, testimonial',
+{id:'pastane-vitrin',cat:'Kafe ve pastane',subj:'product',name:'Pastane ve vitrin',sub:'Vitrindeki tatlılar, cam yansıması',
+fps:'25p · gezinirken 50p',sh:'180° · 1/50',iso:'800',t:'T2.8 · T4’e kadar',wb:'4300K · gri kartla ölç',gm:'C-Log 3',
+rec:[XI('25P',375,'Vitrin ve ürün detayları için.'),VCROP],
+L:{cam:{lens:'Vespid 35 mm',t:'T2.8',h:'Ürün hizasında; cama 30–45° eğik dur'},
+when:['Vitrinin tamamı için 35 mm, cama eğik','Tek ürün detayında 85 mm, camın arkasından','Ürünü vitrinden çıkarıp tezgâhta çekeceksen Tabak hero reçetesine geç'],
+items:[{t:'prac',a:180,d:0.5,lbl:'Vitrin ışığı',txt:'Vitrinin kendi ışığı asıl ışık. Kapatma; ürünleri o güzel gösteriyor.'},
+{t:'ray',a:300,d:1.4,lbl:'Ray 360c + softbox',txt:'Yüksekten, sol yandan vitrine ver. Cam yansıması kadraj dışına kaçsın diye açıyı monitöre bakarak ayarla. Güç %30, renk vitrin ışığına göre.',h:'Vitrinin 50 cm üstü, aşağı bakar'},
+{t:'flag',a:0,d:2.1,cam:1,lbl:'Siyah bez',txt:'Kameranın arkasına ger. Camda senin ve kameranın yansıması kaybolur.',h:'Kamera yüksekliği, geniş'},
+{t:'forza',a:60,d:1.2,lbl:'Forza 60B II',txt:'Sağ önden etiketlere ve ön sıraya hafif dolgu. Güç %15–25.',h:'Vitrin hizası'}],
+tips:['Kamerayı cama dik tutma; 30–45° eğik tut, yansıma kaçar','Polarize filtre (CPL) camdaki yansımayı daha da azaltır']},
+lens:'Vitrin için 35 mm, ürün detayı için 85 mm',nd:'Gerekmez',
+audio:'Ortam sesi: kasa, poşet, kahve makinesi.',sup:'Tripod ya da slider',
+exp:'Vitrin ışığının parladığı noktalar biraz patlayabilir; ürünler doğru pozlansın.',
+tips:['Camı çekimden hemen önce sil, parmak izi kalmasın','Ürünleri düzgün sırala, boşluk kalmasın','Fiyat etiketlerinin düz ve okunur olduğuna bak'],
+warn:['Vitrin içindeki LED şeritler çoğu zaman yeşile kaçar: Kelvin’i gri kartla ölç','Bazı vitrin LED’leri titrer: shutter’ı 1/50’de tut ve kayıttan önce monitörde kontrol et']},
+
+{id:'kafe-icecek',cat:'Kafe ve pastane',subj:'table',name:'Kafe ve içecek',sub:'Bardak, köpük, dökme, barista eli',
+fps:'50p · 25p kurguda %50 yavaş',sh:'180° · 1/100',iso:'800',t:'T2.8',wb:'4300K · mekâna göre',gm:'C-Log 3',
+rec:[XI('50P',500,'Barista hareketleri ve dökmeler için 50P.'),
+{fmt:'XF-AVC Intra · Slow & Fast',ext:'.MXF',smp:'4:2:2 10-bit',res:'3840×2160 UHD',mode:'Full Frame 16:9',fr:'100 fps → 25P',br:0,note:'Süt dökme ve buz düşmesi için %25 hız. Bitrate’i kamera seçer, CFexpress kullan.'}],
+L:{cam:{lens:'Vespid 85 mm',t:'T2.8',h:'Bardakla aynı hizada'},
+when:['Bardak ve köpük için 85 mm','Latte art için 35 mm, tepeden','Barista ve tezgâh için 18 mm, gimbal'],
+items:[{t:'ray',a:165,d:1.2,lbl:'Ray 360c + softbox',txt:'Bardağın arkasından, hafif sağdan. Buhar, köpük ve soğuk içeceğin rengi arkadan ışıkla parlar. Güç %40–60.',h:'Bardağın 40 cm üstü'},
+{t:'refl',a:330,d:0.6,lbl:'Beyaz reflektör',txt:'Sol önde tut. Bardağın önünü ve fincanı aydınlatır.',h:'Bardak hizası'},
+{t:'flag',a:90,d:0.6,lbl:'Siyah bayrak',txt:'Sağ yanda dursun. Camın kenarına koyu çizgi çizer, bardak belirginleşir.',h:'Bardak hizası'},
+{t:'forza',a:240,d:1.3,lbl:'Forza 60B II',txt:'Sol arkadan, alçaktan. Fincanın kenarına ince parlaklık verir. Güç %20.',h:'Masaya yakın'}],
+tips:['Soğuk içecekte buğu için bardağı buzdolabından yeni çıkar ya da yarı su yarı gliserinle püskürt']},
+lens:'Bardak için 85 mm, tezgâh için 18–35 mm',nd:'Gerekmez',
+audio:'Kahve makinesi, süt köpürtme ve buz sesi ayrı ayrı kaydedilsin.',sup:'Tripod; barista için gimbal',
+exp:'Köpüğün beyazı patlamasın; zebrayı beyaza göre kur.',
+tips:['Latte art’ı bitince hemen çek, 30 saniyede bozulur','Bardakta leke, parmak izi kalmasın'],
+warn:['Mekânın lambası kadraja giriyorsa 50p’de 1/100’ün dışına çıkma']},
+
+{id:'klinik-roportaj',cat:'Klinik',subj:'person',name:'Hekim anlatımı / röportaj',sub:'Kameraya konuşan kişi, hasta yorumu',
 fps:'25p',sh:'180° · 1/50',iso:'800',t:'T2.8 · 85 mm’de T4 daha güvenli',wb:'5600K · ışıklar da 5600K',gm:'C-Log 3',
-rec:[RAWLT_OG,
-{fmt:'XF-HEVC S Intra',ext:'.MP4',smp:'4:2:2 10-bit',res:'6912×4608',mode:'Open Gate 3:2',fr:'25P',br:900,note:'RAW’sız open gate: yine yatay+dikey kırpılır, dosya biraz daha küçük. 4:2:2 HEVC’yi akıcı oynatmak için güçlü ekran kartı gerekebilir.'}],
-L:{items:[{t:'ray',a:315,d:1.3,lbl:'Ray 360c + oktabox',set:'Ana ışık · %35–50 · 5600K · 45° sol, göz hizasının 30 cm üstü'},
-{t:'refl',a:60,d:0.9,lbl:'Beyaz reflektör',set:'Sağ önde: klinik görünüm için gölgeyi aç'},
-{t:'forza',a:150,d:1.6,lbl:'Forza 60B II',set:'Arka ışık · %20–30 · 5600K · sağ arkadan saç ve omuz'},
-{t:'bg',a:180,d:1.9,lbl:'Arka plan',set:'Kişiden 1,5–2 m geride, düzenli'}],
-tips:['Ana ışığı kişiye değil biraz önüne çevir (feathering): ten daha yumuşak','Gözlükte ışık yansıması varsa Ray’i biraz yükselt ya da yana al']},
-lens:'35 mm göğüs plan · 85 mm yakın',nd:'Gerekmez',
-audio:'Yaka mikrofonu ana, XLR’ye shotgun yedek; tepe −12 dB, kulaklıkla dinle',sup:'Tripod, lens göz hizasında',
-exp:'%18 gri 34,3 IRE (C-Log 3); açık ten yaklaşık 43 IRE (+1 stop)',
-tips:['Sandalye sabit, döner sandalye olmasın: T2.8’de odak payı dar','Kişiyi arka plandan 1,5–2 m öne al'],
-warn:['Hasta yorumu ve önce/sonra içerik sağlık tanıtım kurallarına takılabilir: yayından önce kontrol et','Arka planda hasta bilgisi olan ekran ya da dosya olmasın (KVKK)']},
+rec:[RAWOG('Yatay ve dikey video tek çekimden çıkar; Reels için ayrıca çekmezsin.'),
+{fmt:'XF-HEVC S Intra',ext:'.MP4',smp:'4:2:2 10-bit',res:'6912×4608',mode:'Open Gate 3:2',fr:'25P',br:900,note:'RAW kullanmadan aynı geniş kadraj. Dosya biraz daha küçük; ama bu formatı akıcı oynatmak için güçlü bir ekran kartı gerekebilir.'}],
+L:{cam:{lens:'Vespid 35 mm',t:'T2.8',h:'Göz hizasında, kişiden 1,5–2 m uzakta'},
+when:['Göğüs plan için 35 mm, T2.8','Yakın plan için 85 mm, T4; ışıklar yerinde kalır','Dikey Reels için ayrı çekim yok; geniş kayıttan kırparsın'],
+items:[{t:'ray',a:315,d:1.3,lbl:'Ray 360c + oktabox',txt:'Asıl ışık. Kişinin soluna 45° açıyla koy, başının 30 cm üstünden hafif aşağı baksın. Güç %35–50, renk 5600K.',h:'Göz hizasının 30 cm üstü'},
+{t:'refl',a:60,d:0.9,lbl:'Beyaz reflektör',txt:'Kişinin sağ önünde, göğüs hizasında tut. Yüzün gölgede kalan tarafını yumuşatır; klinik için aydınlık bir görünüm verir.',h:'Göğüs hizası'},
+{t:'forza',a:150,d:1.6,lbl:'Forza 60B II',txt:'Sağ arkada, başından yüksekte. Saçı ve omzu aydınlatıp kişiyi arka plandan ayırır. Güç %20–30, renk 5600K.',h:'Başın üstü, 1,8–2 m'},
+{t:'bg',a:180,d:1.9,lbl:'Arka plan',txt:'Kişiyi arka plandan 1,5–2 m öne al; arka plan düzenli olsun.'}],
+tips:['Asıl ışığı kişiye değil biraz önüne çevir: ten daha yumuşak görünür','Gözlükte ışık parlıyorsa Ray’i biraz yükselt ya da yana al']},
+lens:'Göğüs plan için 35 mm, yakın plan için 85 mm',nd:'Gerekmez',
+audio:'Yaka mikrofonu ana ses; yedek olarak XLR’ye shotgun. Konuşmanın en yüksek yeri −12 dB civarında kalsın.',sup:'Tripod, lens göz hizasında',
+exp:'Gri kart 34 IRE civarında; açık ten 43 IRE civarında (C-Log 3).',
+tips:['Döner sandalye kullanma: T2.8’de kişi biraz kıpırdasa odak kaçar','Kişiyi arka plandan 1,5–2 m öne al'],
+warn:['Hasta yorumu ve önce/sonra görüntüleri sağlık reklam kurallarına takılabilir; yayından önce kontrol et','Arka planda hasta bilgisi olan ekran ya da dosya olmasın (KVKK)']},
 
-{id:'klinik-mekan',cat:'Klinik',name:'Klinik mekân ve cihaz',sub:'Temiz, ferah, güven veren b-roll',
-fps:'50p · 25p kurguda %50 ağır',sh:'180° · 1/100',iso:'800',t:'T4 · T2.8–T5.6',wb:'5200K · gri kartla ölç',gm:'C-Log 3',
-rec:[XI('50P',500,'Gimbal hareketleri için 50P Intra.'),XI('25P',375,'Sabit cihaz detayları için.')],
-L:{items:[{t:'ray',a:315,d:1.0,lbl:'Ray 360c + softbox',set:'Cihaz detayı · %25–35 · 5200K · 45° sol üstten'},
-{t:'refl',a:80,d:0.6,lbl:'Beyaz reflektör',set:'Sağdan: metal yüzeye dolgu'},
-{t:'forza',a:205,d:2.0,lbl:'Forza 60B II + difüzör',set:'%30 · 5200K · arka plandaki koyu köşeye'},
-{t:'prac',a:165,d:2.6,lbl:'Tavan ışığı',set:'Mevcut ışık, ana ortam'}],
-tips:['Tavan ışığının Kelvin’ini gri kartla ölç, Ray ve Forza’yı ona eşle']},
-lens:'18 mm mekân · 35 mm cihaz detayı',nd:'Pencere varsa VND',
-audio:'Gerekmez; ortam sesi kaydet',sup:'DJI RS 4 gimbal',
-exp:'Beyaz duvar ve önlükler kırpılmasın; zebrayı beyazlara göre kur',
-tips:['Ucuz tavan LED’leri yeşil kaçırır: grade’de yeşil-macenta düzelt','Cihaz ekranlarını kapat ya da kadrajdan çıkar'],
-warn:['Bazı tavan LED’leri 1/100’de bile titreyebilir: kayıttan önce monitörde kontrol et','Hasta yüzü ve verisi kadraja girmesin (KVKK)']},
+{id:'klinik-mekan',cat:'Klinik',subj:'machine',name:'Klinik mekânı ve cihazlar',sub:'Temiz, ferah, güven veren ara görüntüler',
+fps:'50p · 25p kurguda %50 yavaş',sh:'180° · 1/100',iso:'800',t:'T4 · T2.8–T5.6',wb:'5200K · gri kartla ölç',gm:'C-Log 3',
+rec:[XI('50P',500,'Gimbal hareketleri için 50P.'),XI('25P',375,'Sabit cihaz detayları için.')],
+L:{cam:{lens:'Vespid 35 mm',t:'T4',h:'Cihaz hizasında'},
+when:['Mekânın geneli için 18 mm, gimbal, ek ışık yok','Cihaz detayı için 35 mm; Ray ve reflektörle'],
+items:[{t:'ray',a:315,d:1.0,lbl:'Ray 360c + softbox',txt:'Cihaza sol üstten 45° açıyla. Metal ve plastik yüzeyleri temiz gösterir. Güç %25–35, renk 5200K.',h:'Cihazın 50 cm üstü'},
+{t:'refl',a:80,d:0.6,lbl:'Beyaz reflektör',txt:'Sağdan tut; metal yüzeydeki gölgeyi doldurur.',h:'Cihaz hizası'},
+{t:'forza',a:205,d:2.0,lbl:'Forza 60B II + difüzör',txt:'Arkadaki karanlık köşeyi aydınlat; mekân daha ferah görünür. Güç %30.',h:'Tavana yakın'},
+{t:'prac',a:165,d:2.6,lbl:'Tavan ışığı',txt:'Mekânın kendi ışığı, ortamı bu veriyor.'}],
+tips:['Tavan ışığının rengini gri kartla ölç; Ray ve Forza’yı ona göre ayarla']},
+lens:'Mekân için 18 mm, cihaz detayı için 35 mm',nd:'Pencere varsa VND',
+audio:'Gerek yok; ortam sesi kaydet.',sup:'DJI RS 4 gimbal',
+exp:'Beyaz duvarlar ve önlükler patlamasın; zebrayı beyaza göre kur.',
+tips:['Ucuz tavan LED’leri yeşile kaçar; renk düzeltmede yeşil-macenta ayarıyla düzelt','Cihaz ekranlarını kapat ya da kadrajdan çıkar'],
+warn:['Bazı tavan LED’leri 1/100’de bile titrer; kayıttan önce monitörde bak','Hasta yüzü ve bilgisi görüntüye girmesin (KVKK)']},
 
-{id:'taki-makro',cat:'Takı',name:'Takı makro',sub:'Yüzük, kolye, çelik takı pırıltısı',
-fps:'25p · dönen tablada 50p',sh:'180° · 1/50',iso:'800',t:'T8 · T5.6–T11',wb:'5600K · sabit',gm:'RAW · grade’de C-Log 2',
-rec:[RAWLT_OG,{fmt:'Cinema RAW Light ST',ext:'.CRM',smp:'12-bit RAW',res:'6960×4640',mode:'Open Gate 3:2',fr:'25P',br:1510,raw:1,note:'Hero çekim için en yüksek kalite. Kart çok hızlı dolar.'}],
-L:{items:[{t:'diff',a:180,d:0.35,lbl:'Difüzör çerçeve',set:'Ürünün hemen arkasında ve üstünde: yumuşak, geniş yansıma'},
-{t:'ray',a:180,d:0.9,lbl:'Ray 360c + softbox',set:'Ana ışık · %30–50 · 5600K · difüzörün arkasından, yukarıdan'},
-{t:'forza',a:90,d:0.8,lbl:'Forza 60B II (reflektörlü)',set:'Pırıltı · %20–40 · 5600K · sağdan sert ışık'},
-{t:'refl',a:300,d:0.3,lbl:'Beyaz kart',set:'Sol yanda: metal yüzeye beyaz çizgi'},
-{t:'flag',a:60,d:0.3,lbl:'Siyah kart',set:'Sağ yanda: kenara siyah çizgi, derinlik'}],
-tips:['Metalde ışığın kendisi değil yansıyan yüzey görünür: kartların yerini monitöre bakarak oynat','Pırıltı için sert ışık şart: Forza’ya softbox takma']},
-lens:'85 mm + 77 mm yakın çekim filtresi (+2 diopter)',nd:'Gerekmez',
-audio:'Gerekmez',sup:'Tripod + dönen tabla + slider',
-exp:'Pırıltı noktaları kırpılabilir; metal yüzey detay tutsun',
-tips:['Çelik ayna gibidir: kamera ya da sen yansıyorsan siyah bezle kapat','Toz için hava pompası ve eldiven','T8’de bile alan derinliği milimetrik (Araçlar > Alan derinliği)'],
-warn:['Diopter kenarlarda yumuşaklık yapar: ürünü kadraj ortasında tut','RAW’da kart hızla dolar: kayıt kartındaki süreye bak']},
+{id:'guzellik',cat:'Klinik',subj:'person',name:'Güzellik ve estetik',sub:'Cilt bakımı, lazer, uygulama anı',
+fps:'25p · uygulama anı 50p',sh:'180° · 1/50',iso:'800',t:'T2.8 · detayda T4',wb:'5600K',gm:'C-Log 3',
+rec:[XI('25P',375,'Uygulama ve yüz yakın planları için.'),RAWOG('Reels dikeyi ve yataylar tek çekimden; ten rengini düzeltmeye en çok pay bırakır.')],
+L:{cam:{lens:'Vespid 85 mm',t:'T2.8',h:'Yüz hizasında, 1–1,5 m'},
+when:['Yüz ve cilt detayı için 85 mm, T4','Uygulama anı ve oda için 35 mm','Önce ve sonra kareleri için aynı ışık, aynı açı, aynı mesafe'],
+items:[{t:'ray',a:340,d:1.1,lbl:'Ray 360c + oktabox',txt:'Yüzün önünde, biraz solda ve yüksekte; yukarıdan aşağı baksın. Ten pürüzsüz ve eşit görünür. Güç %30–40, renk 5600K.',h:'Yüzün 50 cm üstü, 45° aşağı'},
+{t:'refl',a:15,d:0.55,lbl:'Beyaz reflektör',txt:'Çenenin altında, yukarı bakacak şekilde tut. Göz altı ve boyun gölgesini açar.',h:'Göğüs hizası, yukarı bakar'},
+{t:'forza',a:200,d:1.6,lbl:'Forza 60B II',txt:'Sol arkadan saça ve omza ince bir parlaklık. Güç %20, renk 5600K.',h:'Başın üstü'},
+{t:'bg',a:180,d:1.8,lbl:'Arka plan',txt:'Sade ve açık renkli olsun; klinik logosu kadrajda dursun.'}],
+tips:['Yüze çok yakın ışık ten dokusunu yumuşatır; uzaklaştıkça doku sertleşir']},
+lens:'Detay için 85 mm, uygulama için 35 mm',nd:'Gerekmez',
+audio:'Uzman anlatıyorsa yaka mikrofonu; cihaz sesini ayrıca kaydet.',sup:'Tripod; uygulama anı için slider',
+exp:'Ten 40–43 IRE civarında (C-Log 3); beyaz önlük patlamasın.',
+tips:['Ten parlıyorsa matlaştırıcı pudra iste','Önce ve sonra karelerini aynı ışık ve aynı açıyla çek'],
+warn:['Önce/sonra görüntüleri ve hasta yorumları sağlık reklam kurallarına takılabilir; yayından önce kontrol et','Lazer ışınını lense doğrultma; sensöre zarar verebilir','Hastanın yazılı iznini al (KVKK)']},
 
-{id:'emlak-ic',cat:'Emlak',name:'İç mekân turu',sub:'Pencereli odalar, gimbal yürüyüşü',
-fps:'50p · 25p kurguda %50 ağır',sh:'180° · 1/100',iso:'800',t:'T4 · T5.6’ya kadar',wb:'5600K · gün ışığına eşle',gm:'C-Log 2 · pencere için',
-rec:[XI('50P',500,'Gimbal yürüyüşü için 50P Intra.'),
-{fmt:'Cinema RAW Light LT',ext:'.CRM',smp:'12-bit RAW',res:'6960×3672',mode:'Full Frame 17:9',fr:'50P',br:1550,raw:1,note:'Pencere ile iç mekân arasında en geniş kurtarma payı. Kart hızla dolar.'}],
-L:{items:[{t:'win',a:180,d:2.6,lbl:'Pencere',set:'Ana ışık: perdeleri aç'},
-{t:'forza',a:240,d:2.0,lbl:'Forza 60B II',set:'%50–80 · 5600K · tavana ya da beyaz duvara sektir'},
-{t:'prac',a:120,d:2.3,lbl:'Oda lambaları',set:'Hepsi açık ya da hepsi kapalı'}],
-tips:['Sektirme ışığı kaynağı belli etmez, emlakta en doğal sonuç','Ray 360c yalnız çok karanlık büyük salonda, tavana sektirerek']},
-lens:'18 mm',nd:'Gerekmez; çok parlak pencerede hafif ND',
-audio:'Gerekmez',sup:'DJI RS 4 gimbal, yavaş ve düz yürüyüş',
-exp:'Pencere dışı en fazla hafif kırpılsın; C-Log 2 en geniş dinamik aralık',
-tips:['Dikey çizgiler dik olsun: gimbal ufkunu kalibre et','Aynada görünme, açıyı değiştir','Odayı en geniş köşesinden çek'],
-warn:['Hızlı dönüşte rolling shutter eğilmesi','Sarı lamba + gün ışığı karışık ışık grade’i zorlaştırır']},
+{id:'taki-makro',cat:'Takı',subj:'table',name:'Takı makro',sub:'Yüzük, kolye, çelik takının pırıltısı',
+fps:'25p · dönen tablada 50p',sh:'180° · 1/50',iso:'800',t:'T8 · T5.6–T11',wb:'5600K · sabit',gm:'RAW · düzeltmede C-Log 2',
+rec:[RAWOG('Sonradan kırpmaya ve renk düzeltmeye en çok pay bırakır.'),{fmt:'Cinema RAW Light ST',ext:'.CRM',smp:'12-bit RAW',res:'6960×4640',mode:'Open Gate 3:2',fr:'25P',br:1510,raw:1,note:'Ana görsel için en yüksek kalite. Kart çok hızlı dolar.'}],
+L:{cam:{lens:'Vespid 85 mm + diopter',t:'T8',h:'Ürünün 15–20° üstünden'},
+when:['Ürünün tamamı için 85 mm, T8','Taş ve detay için 85 mm + diopter, T11','Dönen tablada 50p: pırıltı hareketle oynar'],
+items:[{t:'diff',a:180,d:0.35,lbl:'Difüzör',txt:'Ürünün hemen arkasına ve üstüne koy. Metal bu geniş, yumuşak yüzeyi yansıtır.',h:'Ürünün 20–30 cm üstü, eğik'},
+{t:'ray',a:180,d:0.9,lbl:'Ray 360c + softbox',txt:'Difüzörün arkasından, yukarıdan ver. Güç %30–50, renk 5600K.',h:'Difüzörün 40–50 cm arkası ve üstü'},
+{t:'forza',a:90,d:0.8,lbl:'Forza 60B II',txt:'Ürünün sağında, aynı yükseklikte, softbox’sız. Pırıltı noktalarını bu yapar. Güç %20–40.',h:'Ürünle aynı yükseklik'},
+{t:'refl',a:300,d:0.3,lbl:'Beyaz kart',txt:'Sol yanda dik tut; metale beyaz bir çizgi yansıtır.',h:'Ürünün yanında'},
+{t:'flag',a:60,d:0.3,lbl:'Siyah kart',txt:'Sağ yanda dik tut; metale siyah bir çizgi yansıtır, takı derin görünür.',h:'Ürünün yanında'}],
+tips:['Metalde ışığın kendisi değil, yansıyan yüzey görünür; kartları monitöre bakarak oynat','Pırıltı için sert ışık şart: Forza’ya softbox takma']},
+lens:'85 mm ve 77 mm yakın çekim filtresi (+2 diopter)',nd:'Gerekmez',
+audio:'Gerek yok',sup:'Tripod, dönen tabla, slider',
+exp:'Pırıltı noktaları patlayabilir; metal yüzeyde detay kalsın.',
+tips:['Çelik ayna gibidir: kamera ya da sen yansıyorsan siyah bezle kapat','Toz için hava pompası ve eldiven kullan','T8’de bile netlik milimetrik (Araçlar > Alan derinliği)'],
+warn:['Diopter kenarları yumuşatır; ürünü kadrajın ortasında tut','RAW’da kart hızla dolar; kayıt kartındaki süreye bak']},
 
-{id:'emlak-dis',cat:'Emlak',name:'Dış cephe, gün ışığı',sub:'Bina, bahçe, manzara',
+{id:'kuyumcu-magaza',cat:'Takı',subj:'product',name:'Kuyumcu mağazası',sub:'Işıklı tezgâhlar, vitrin camı, mağaza turu',
+fps:'50p · 25p kurguda %50 yavaş',sh:'180° · 1/100',iso:'800',t:'T2.8 · T4',wb:'4500K · gri kartla ölç',gm:'C-Log 2 · vitrin parlaklığı için',
+rec:[XI('50P',500,'Mağaza turu ve gimbal için.'),{fmt:'Cinema RAW Light LT',ext:'.CRM',smp:'12-bit RAW',res:'6960×3672',mode:'Full Frame 17:9',fr:'25P',br:773,raw:1,note:'Vitrin içi detaylarda parlaklık ve renk için en geniş pay.'}],
+L:{cam:{lens:'Vespid 35 mm',t:'T2.8',h:'Tezgâh hizasında; cama hafif eğik'},
+when:['Mağaza turu için 18 mm, gimbal','Tezgâh ve satıcı için 35 mm','Vitrin içi takı için 85 mm, lens cama yakın'],
+items:[{t:'prac',a:180,d:0.8,lbl:'Vitrin ışığı',txt:'Tezgâhın içindeki ışık asıl ışık; takıyı o parlatıyor.'},
+{t:'prac',a:120,d:2.2,lbl:'Tavan spotları',txt:'Mağazanın genel ışığı. Camda yansıma yapıyorsa kamerayı alçalt ya da yükselt.'},
+{t:'forza',a:300,d:1.5,lbl:'Forza 60B II + softbox',txt:'Satıcının yüzüne soldan hafif dolgu. Güç %20–30, renk mağaza ışığına göre.',h:'Baş hizasının biraz üstü'},
+{t:'flag',a:40,d:0.9,lbl:'Siyah kart',txt:'Lensin yanında tut; camdaki yansımayı keser.',h:'Lens hizası'}],
+tips:['Vitrin içini çekerken lensi cama yaklaştır, etrafını siyah bezle kapat']},
+lens:'Tur için 18 mm, tezgâh için 35 mm, vitrin içi için 85 mm',nd:'Gerekmez',
+audio:'Ortam sesi; satıcı konuşacaksa yaka mikrofonu.',sup:'DJI RS 4 gimbal ve tripod',
+exp:'Vitrin içindeki parlak noktalar biraz patlayabilir; yüzler ve takılar doğru pozlansın.',
+tips:['Mağaza sahibinden izin al; kasa, kasa dairesi ve güvenlik kameralarının yerini gösterme','Camları çekimden önce sil'],
+warn:['Mağaza LED’leri titreyebilir; 50p’de 1/100’de kal ve kayıttan önce bak','Tezgâh camına tavan spotları yansır; kamerayı yansımanın göründüğü açıdan çıkar']},
+
+{id:'urun-eticaret',cat:'Ürün',subj:'product',name:'Ürün ve e-ticaret',sub:'Düz fon, tekstil dokusu, paket açma',
+fps:'25p',sh:'180° · 1/50',iso:'800',t:'T5.6 · T4–T8',wb:'5600K · sabit',gm:'C-Log 3',
+rec:[XI('25P',375,'Ürün videoları için yeterli kalite.'),RAWOG('Renk doğruluğu çok önemliyse: tekstilde ekrandaki renk ürünle birebir tutmalı.')],
+L:{cam:{lens:'Vespid 85 mm',t:'T5.6',h:'Ürünün biraz üstünden'},
+when:['Ürünün tamamı için 35 mm','Kumaş dokusu ve dikiş için 85 mm','Paket açma için tepeden 35 mm'],
+items:[{t:'ray',a:315,d:1.2,lbl:'Ray 360c + softbox',txt:'Asıl ışık. Soldan, 45° açıyla ve yüksekten. Güç %40, renk 5600K.',h:'Ürünün 60 cm üstü'},
+{t:'refl',a:60,d:0.8,lbl:'Beyaz reflektör',txt:'Sağda büyük bir beyaz yüzey. Gölgeleri açar, ürün her yerden net görünür.',h:'Ürün hizası'},
+{t:'forza',a:160,d:1.4,lbl:'Forza 60B II',txt:'Arkadan fona ver. Fon temiz ve gölgesiz kalır. Güç %30–50.',h:'Fonun ortası'},
+{t:'bg',a:180,d:1.2,lbl:'Düz fon',txt:'Beyaz ya da gri kâğıt fon. Ürünü fondan en az 1 m öne al.'}],
+tips:['Kumaş dokusu için ışığı yandan, yüzeye yakın açıyla ver']},
+lens:'Genel için 35 mm, doku için 85 mm',nd:'Gerekmez',
+audio:'Paket açma sesi ayrı kaydedilsin.',sup:'Tripod; tepeden çekim için kol (boom)',
+exp:'Beyaz fon 50–55 IRE civarında, ürün doğru pozlansın.',
+tips:['Renk kartı (color checker) ile bir kare çek; kurguda renkleri buna göre düzelt','Ürünü ütüle, tozunu al','Etiket ve logo düz dursun'],
+warn:['Ekrandaki renk ürünle tutmazsa iade gelir; renk kartı olmadan teslim etme']},
+
+{id:'emlak-ic',cat:'Emlak',subj:'room',name:'İç mekân turu',sub:'Pencereli odalar, gimbal ile yürüyüş',
+fps:'50p · 25p kurguda %50 yavaş',sh:'180° · 1/100',iso:'800',t:'T4 · T5.6’ya kadar',wb:'5600K · gün ışığına göre',gm:'C-Log 2 · pencere patlamasın',
+rec:[XI('50P',500,'Gimbal yürüyüşleri için.'),{fmt:'Cinema RAW Light LT',ext:'.CRM',smp:'12-bit RAW',res:'6960×3672',mode:'Full Frame 17:9',fr:'50P',br:1550,raw:1,note:'Pencere ile oda arasında en geniş kurtarma payı. Kart hızla dolar.'}],
+L:{cam:{lens:'Vespid 18 mm',t:'T4',h:'1,2–1,4 m, tam düz (duvarlar dik görünsün)'},
+when:['Oda geneli için 18 mm','Mutfak ve banyo detayı için 35 mm'],
+items:[{t:'win',a:180,d:2.6,lbl:'Pencere',txt:'Asıl ışık. Perdeleri tamamen aç.'},
+{t:'forza',a:240,d:2.0,lbl:'Forza 60B II',txt:'Karanlık köşede tavana ya da beyaz duvara çevir; yansıyan ışık odayı doğal aydınlatır. Güç %50–80, renk 5600K.',h:'Yerde ya da ayakta, tavana dönük'},
+{t:'prac',a:120,d:2.3,lbl:'Oda lambaları',txt:'Ya hepsini aç ya hepsini kapat; karışık renk zor düzelir.'}],
+tips:['Ray 360c’yi sadece çok karanlık büyük salonlarda, tavana çevirerek kullan']},
+lens:'18 mm',nd:'Gerekmez; pencere çok parlaksa hafif ND',
+audio:'Gerek yok',sup:'DJI RS 4 gimbal; yavaş ve düz yürü',
+exp:'Pencerenin dışı en fazla biraz patlasın; C-Log 2 en geniş aralığı verir.',
+tips:['Duvarlar dik görünsün: gimbalin ufkunu kalibre et','Aynada görünme; açını değiştir','Odayı en geniş köşesinden çek'],
+warn:['Hızlı dönüşte görüntü eğilir; yavaş dön','Sarı lamba ile gün ışığı karışınca renk zor düzelir']},
+
+{id:'emlak-dis',cat:'Emlak',subj:'building',name:'Dış cephe, gün ışığı',sub:'Bina, bahçe, manzara',
 fps:'25p',sh:'180° · 1/50',iso:'800',t:'T5.6',wb:'5600K',gm:'C-Log 2 · gökyüzü için',
-rec:[XI('25P',375,'Gün ışığında rahat grade.'),
-{fmt:'Cinema RAW Light LT',ext:'.CRM',smp:'12-bit RAW',res:'6960×3672',mode:'Full Frame 17:9',fr:'25P',br:773,raw:1,note:'Gökyüzü ve gölge arasında en geniş pay.'}],
-L:{items:[{t:'sun',a:330,d:3.2,lbl:'Güneş',set:'Kameranın arkasında-solunda: cephe önden aydınlanır'},
-{t:'bg',a:180,d:3.0,lbl:'Cephe',set:'Hangi yöne baktığını pusulayla kontrol et'}],
-tips:['Güneşin hangi saatte nerede olacağına Araçlar > Güneş ve altın saat’ten bak','Işık ekleme yok: zamanlama her şey']},
-lens:'18 mm cephe · 35 mm detay',nd:'77 mm VND: güneşte T5.6’da ≈7,5 stop, T2.8’de ≈9,5 stop',
-audio:'Gerekmez',sup:'Tripod ya da gimbal',
-exp:'Gökyüzü kırpılmasın; cephe gölgeleri C-Log 2 ile kurtarılır',
-tips:['Polarize filtre camdaki yansımayı ve gökyüzünü değiştirir; istemiyorsan polarizesiz ND kullan'],
-warn:['ND’siz 1/50 tutulamaz; shutter’ı kısmak kesik, titrek hareket verir','Değişken ND en koyu ucunda X deseni yapabilir']},
+rec:[XI('25P',375,'Gün ışığında rahat renk düzeltme.'),{fmt:'Cinema RAW Light LT',ext:'.CRM',smp:'12-bit RAW',res:'6960×3672',mode:'Full Frame 17:9',fr:'25P',br:773,raw:1,note:'Gökyüzü ile gölgeler arasında en geniş pay.'}],
+L:{cam:{lens:'Vespid 18 mm',t:'T5.6',h:'Göğüs hizasında, tam düz, tripodda'},
+when:['Sabah doğuya bakan cephe aydınlıktır','Akşam batıya bakan cephe aydınlıktır (Araçlar > Güneş)'],
+items:[{t:'sun',a:330,d:3.2,lbl:'Güneş',txt:'Kameranın arkasında ve solunda olsun; cephe önden aydınlanır.'},
+{t:'bg',a:180,d:3.0,lbl:'Cephe',txt:'Cephenin hangi yöne baktığını pusulayla kontrol et.'}],
+tips:['Burada ışık eklemezsin; doğru saati seçmek her şey']},
+lens:'Cephe için 18 mm, detay için 35 mm',nd:'77 mm VND: güneşte T5.6’da yaklaşık 7,5 stop, T2.8’de 9,5 stop',
+audio:'Gerek yok',sup:'Tripod ya da gimbal',
+exp:'Gökyüzü patlamasın; cephedeki gölgeleri C-Log 2 ile sonra açarsın.',
+tips:['Polarize filtre camdaki yansımayı ve gökyüzünün rengini değiştirir; istemiyorsan polarizesiz ND kullan'],
+warn:['ND olmadan 1/50’yi tutamazsın; shutter’ı hızlandırmak hareketi kesik gösterir','Değişken ND en koyu ayarda görüntüde X deseni yapabilir']},
 
-{id:'endustri',cat:'Endüstriyel',name:'Fabrika ve makine',sub:'Üretim hattı, operatör, kıvılcım',
-fps:'25p · detayda 50p',sh:'180° · 1/50, 50p’de 1/100',iso:'800 · loş holde 6400',t:'T4 · T2.8–T5.6',wb:'Ölç · gri kartla, elle',gm:'C-Log 2',
-rec:[XI('25P',375,'Ana kayıt.'),XI('50P',500,'Makine ve kıvılcım detayları, %50 ağır.')],
-L:{items:[{t:'ray',a:315,d:1.6,lbl:'Ray 360c + softbox',set:'Operatör · %40–60 · ölçtüğün Kelvin · 45° sol'},
-{t:'forza',a:150,d:2.2,lbl:'Forza 60B II (reflektörlü)',set:'Kenar ışığı · %50–70 · arkadan: koyu holde kişiyi ayırır'},
-{t:'flag',a:90,d:1.0,lbl:'Siyah bayrak',set:'Ray’in arka plana taşmasını keser'},
-{t:'prac',a:200,d:4.0,lbl:'Hol ışıkları',set:'Mevcut ortam ışığı'}],
-tips:['Ray prize bağlı (5 m kablo): uzatma ve bant götür','Kaynak ve kıvılcım sahnelerinde ek ışık açma: arkın kendisi ışık']},
-lens:'18 mm hol · 35 mm operatör · 85 mm detay',nd:'Kapı ve pencere ışığı için VND',
-audio:'Makine seslerini ayrı kaydet: ses tasarımında çok işe yarar',sup:'Gimbal + tripod',
-exp:'Kaynak arkı ve kıvılcım kırpılır, kabul et; operatör yüzü doğru pozlansın',
-tips:['Kıvılcımda 1/50 daha uzun iz bırakır, daha sinematik','Baret, gözlük, iş ayakkabısı: tesisin iş güvenliği kurallarına uy','Logo ve ürünü temiz kadrajla'],
-warn:['Endüstriyel lambalar 50 Hz’de titrer: 1/50 ya da 1/100 dışına çıkma']},
+{id:'endustri',cat:'Endüstriyel',subj:'person',name:'Fabrika ve makine',sub:'Üretim hattı, operatör, kıvılcım',
+fps:'25p · detayda 50p',sh:'180° · 1/50 · 50p’de 1/100',iso:'800 · loş holde 6400',t:'T4 · T2.8–T5.6',wb:'Ölç · gri kartla, elle gir',gm:'C-Log 2',
+rec:[XI('25P',375,'Ana kayıt.'),XI('50P',500,'Makine ve kıvılcım detayları, %50 yavaş.')],
+L:{cam:{lens:'Vespid 35 mm',t:'T4',h:'Göz hizasında ya da biraz aşağıdan (güçlü görünür)'},
+when:['Holün geneli için 18 mm, ek ışık yok','Operatör için 35 mm; Ray ve Forza ile','Makine detayı için 85 mm, 50p'],
+items:[{t:'ray',a:315,d:1.6,lbl:'Ray 360c + softbox',txt:'Operatöre soldan 45° açıyla. Güç %40–60, renk ölçtüğün Kelvin.',h:'Baş hizasının 30–50 cm üstü'},
+{t:'forza',a:150,d:2.2,lbl:'Forza 60B II',txt:'Sağ arkadan kenar ışığı. Karanlık holde kişiyi arka plandan ayırır. Güç %50–70.',h:'Başın üstü, 2 m'},
+{t:'flag',a:90,d:1.0,lbl:'Siyah bayrak',txt:'Sağ yanda dursun; Ray’in ışığı arka plana taşmasın.',h:'Ray ile aynı yükseklik'},
+{t:'prac',a:200,d:4.0,lbl:'Hol ışıkları',txt:'Mekânın kendi ışığı.'}],
+tips:['Ray prizle çalışır (5 m kablo): uzatma kablosu ve bant götür','Kaynak ve kıvılcım sahnelerinde ek ışık açma; ışığı ark verir']},
+lens:'Hol için 18 mm, operatör için 35 mm, detay için 85 mm',nd:'Kapı ve pencere ışığı için VND',
+audio:'Makine seslerini ayrı kaydet; ses tasarımında çok işe yarar.',sup:'Gimbal ve tripod',
+exp:'Kaynak arkı ve kıvılcım patlar, bunu kabul et; operatörün yüzü doğru pozlansın.',
+tips:['Kıvılcımda 1/50 daha uzun iz bırakır, daha sinematik görünür','Baret, gözlük, iş ayakkabısı: tesisin iş güvenliği kurallarına uy','Logo ve ürünü temiz kadrajla'],
+warn:['Fabrika lambaları 50 Hz’de titrer; 1/50 ya da 1/100’ün dışına çıkma']},
 
-{id:'reels',cat:'Sosyal',name:'Reels / dikey içerik',sub:'Yatay ve dikey tek çekimden',
-fps:'25p',sh:'180° · 1/50',iso:'800',t:'T2.8',wb:'5600K · ışığa göre elle',gm:'C-Log 3 · hızlı grade',
-rec:[{fmt:'Cinema RAW Light LT',ext:'.CRM',smp:'12-bit RAW',res:'6960×4640',mode:'Open Gate 3:2',fr:'25P',br:976,raw:1,note:'Dikeyi sonradan kırp: sensörün tam yüksekliği kullanılır, en iyi dikey kalite.'},
-{fmt:'XF-AVC Intra + dikey kırpma',ext:'.MXF + .MP4',smp:'4:2:2 10-bit',res:'3840×2160 + 1080×1920',mode:'Full Frame 16:9',fr:'25P',br:375,note:'Aynı gün teslim: dikey kopya 2. slota hazır gelir.'}],
-L:{items:[{t:'ray',a:340,d:1.2,lbl:'Ray 360c + oktabox',set:'Ana ışık · %30–40 · 5600K · kameranın hemen üstü-solu'},
-{t:'refl',a:20,d:0.5,lbl:'Reflektör (alttan)',set:'Göğüs hizasında: çene altını açar (clamshell)'},
-{t:'forza',a:160,d:1.8,lbl:'Forza 60B II',set:'Arka plan · %30 · arka plana ışık lekesi, derinlik'}],
-tips:['Telefon ekranında yüz büyük görünür: düz, yumuşak ışık daha iyi çalışır']},
+{id:'etkinlik',cat:'Etkinlik',subj:'person',name:'Etkinlik ve açılış',sub:'Kurdele kesimi, konuşma, kalabalık',
+fps:'25p · ara görüntülerde 50p',sh:'180° · 1/50',iso:'800 · akşam 6400',t:'T4 · odak payı için',wb:'4300K · salona göre ölç',gm:'C-Log 3',
+rec:[{fmt:'XF-AVC Long GOP',ext:'.MXF',smp:'4:2:2 10-bit',res:'3840×2160 UHD',mode:'Full Frame 16:9',fr:'25P',br:150,note:'Uzun kayıtta kart dostu, SD karta da yazar. 512 GB’ta 7,5 saat.'},
+{fmt:'XF-HEVC S Long GOP',ext:'.MP4',smp:'4:2:2 10-bit',res:'3840×2160 UHD',mode:'Full Frame 16:9',fr:'25P',br:135,note:'Aynı kaliteye yakın, dosya biraz daha küçük; kurguda bilgisayarı daha çok yorar.'}],
+L:{cam:{lens:'Vespid 35 mm',t:'T4',h:'Göz hizasında; kalabalığın üstünden görmek için yüksek tripod'},
+when:['Konuşma için 85 mm, sabit tripod','Kurdele ve alkış için 35 mm','Kalabalık ve mekân için 18 mm, gimbal'],
+items:[{t:'prac',a:180,d:3.0,lbl:'Salon ışığı',txt:'Asıl ışık salonun kendi ışığı; organizasyondan sahne ışığını açık tutmasını iste.'},
+{t:'forza',a:320,d:2.0,lbl:'Forza 60B II + softbox',txt:'Konuşmacıya soldan hafif dolgu. Pille çalıştır. Güç %20–30, renk salona göre.',h:'Başın biraz üstü'}],
+tips:['Ray 360c prizle çalıştığı için etkinlikte genelde zahmetli; Forza yeter']},
+lens:'Konuşma için 85 mm, tören için 35 mm, kalabalık için 18 mm',nd:'Dışarıdaysa VND',
+audio:'Konuşma için organizasyonun ses masasından çıkış iste; yedek olarak konuşmacıya yaka mikrofonu.',sup:'Yüksek tripod ve gimbal',
+exp:'Sahnedeki spot ışıklar yüzleri patlatabilir; zebrayı yüze göre kur.',
+tips:['Kurdele kesimi gibi tek seferlik anlar için yerini önceden seç; tekrarı yok','Pil ve kartı yedekle; etkinlik uzun sürer','Programı önceden al: kim ne zaman konuşacak'],
+warn:['Vespid manuel odak: kalabalıkta T4 ile çalış, odak payı genişler','Kalabalıktaki yüzler için organizasyondan izin metni iste (KVKK)']},
+
+{id:'reels',cat:'Sosyal',subj:'person',name:'Reels ve dikey içerik',sub:'Yatay ve dikey tek çekimden',
+fps:'25p',sh:'180° · 1/50',iso:'800',t:'T2.8',wb:'5600K · ışığa göre elle',gm:'C-Log 3 · hızlı renk düzeltme',
+rec:[RAWOG('Dikeyi sonradan kırparsın; sensörün tam yüksekliği kullanılır, en iyi dikey kalite budur.'),
+{fmt:'XF-AVC Intra + dikey kırpma',ext:'.MXF + .MP4',smp:'4:2:2 10-bit',res:'3840×2160 + 1080×1920',mode:'Full Frame 16:9',fr:'25P',br:375,note:'Aynı gün teslim için: dikey kopya 2. kartta hazır.'}],
+L:{cam:{lens:'Vespid 35 mm',t:'T2.8',h:'Göz hizasında, kişiden 1,2–1,5 m'},
+when:['Konuşma için 35 mm','Ara görüntü ve ürün için 85 mm'],
+items:[{t:'ray',a:340,d:1.2,lbl:'Ray 360c + oktabox',txt:'Kameranın hemen üstünde, biraz solda. Telefonda yüz büyük görünür; düz ve yumuşak ışık en iyisi. Güç %30–40, renk 5600K.',h:'Kameranın üstü, 30° aşağı'},
+{t:'refl',a:20,d:0.5,lbl:'Beyaz reflektör',txt:'Göğüs hizasında, yukarı bakacak şekilde. Çene altını ve göz altını açar.',h:'Göğüs hizası'},
+{t:'forza',a:160,d:1.8,lbl:'Forza 60B II',txt:'Arka plana bir ışık lekesi bırak; görüntüye derinlik katar. Güç %30.',h:'Fonda, bel hizası'}],
+tips:[]},
 lens:'35 mm',nd:'Ortama göre',
-audio:'Yaka mikrofonu ya da ortam sesi',sup:'Elde ya da gimbal',
-exp:'C-Log 3 grade’i hızlandırır',
-tips:['Monitörde 9:16 işaretçisini aç','Dikeyde üst ve alt kenara yakın yüz ve yazı koyma (uygulama arayüzü kapatır)'],
-warn:['2K dikey kayıt, open gate’ten kırpılan dikeyden daha düşük çözünürlüklü']},
+audio:'Yaka mikrofonu ya da ortam sesi.',sup:'Elde ya da gimbal',
+exp:'C-Log 3 renk düzeltmeyi hızlandırır.',
+tips:['Monitörde 9:16 çerçevesini aç','Dikeyde üst ve alt kenara yüz ve yazı koyma; uygulamanın düğmeleri kapatır'],
+warn:['2. karta alınan dikey kopya, geniş kayıttan kırpılan dikeyden daha düşük çözünürlüklü']},
 
-{id:'gece',cat:'Genel',name:'Gece ve düşük ışık',sub:'Gece dış mekân, loş iç mekân',
+{id:'gece',cat:'Genel',subj:'person',name:'Gece ve az ışık',sub:'Gece dış mekân, loş iç mekân',
 fps:'25p',sh:'180° · 1/50',iso:'6400 · ikinci taban ISO',t:'T1.9 · T2.8’e kadar',wb:'4000K · sokak ışığına göre',gm:'C-Log 3 · gölgede daha az gürültü',
-rec:[XI('25P',375,'Ana kayıt.'),{fmt:'XF-AVC Intra',ext:'.MXF',smp:'4:2:2 10-bit',res:'3840×2160 UHD',mode:'Full Frame 16:9',fr:'25P',br:500,note:'Gürültülü sahnede en yüksek 25P Intra seviyesi: sıkıştırma gürültüyü daha az bozar.'}],
-L:{items:[{t:'prac',a:200,d:4.0,lbl:'Sokak lambası',set:'Ana ışık, olduğu gibi'},
-{t:'forza',a:315,d:1.8,lbl:'Forza 60B II + softbox',set:'Yüz · %5–15 · 3200K · pille, çok hafif dokunuş'}],
-tips:['Ek ışık fark edilmemeli: Forza’yı sokak lambasıyla aynı yönden ver']},
+rec:[XI('25P',375,'Ana kayıt.'),XI('25P',500,'Gürültülü sahnede en yüksek 25P Intra: sıkıştırma gürültüyü daha az bozar.')],
+L:{cam:{lens:'Vespid 35 mm',t:'T1.9',h:'Göz hizasında'},
+when:['Sokak ve dış mekân için 35 mm, T1.9','Geniş atmosfer için 18 mm; Forza kapalı'],
+items:[{t:'prac',a:200,d:4.0,lbl:'Sokak lambası',txt:'Asıl ışık; olduğu gibi kullan.'},
+{t:'forza',a:315,d:1.8,lbl:'Forza 60B II + softbox',txt:'Sokak lambasıyla aynı yönden, yüze çok hafif dokunsun; ek ışık fark edilmesin. Güç %5–15, renk 3200K, pille.',h:'Başın üstü, 45° aşağı'}],
+tips:[]},
 lens:'35 mm',nd:'Gerekmez',
-audio:'Ortam sesi',sup:'Tripod ya da gimbal',
-exp:'Gölgeleri hafif yukarıda pozla; gürültüyü kurtarmak sonradan zor',
-tips:['3200–5000 gibi ara değerler yerine 6400 (ikinci taban) genelde daha temizdir','T1.9’da odak çok dar: Nano II ile işaretle'],
-warn:['Sokak lambaları 50 Hz titrer: 1/50']}
+audio:'Ortam sesi.',sup:'Tripod ya da gimbal',
+exp:'Gölgeleri biraz yukarıda pozla; gürültüyü sonradan temizlemek zor.',
+tips:['ISO 6400, 3200–5000 gibi ara değerlerden genelde daha temizdir','T1.9’da netlik çok dar; odağı Nano II ile işaretle'],
+warn:['Sokak lambaları 50 Hz’de titrer; 1/50’de kal']}
 ];
 
-// ---- Canon EOS C50 kayıt formatları (PAL, 50.00 Hz) — Canon Europe teknik özellik sayfası
+// ---- Canon EOS C50 kayıt formatları (50.00 Hz) — Canon Europe teknik özellikleri
 const FMT=[
-{fam:'Cinema RAW Light',info:'12-bit RAW · .CRM · ses: Linear PCM 24-bit/48 kHz, 4 kanal · proxy kaydı yok',rows:[
-['RAW LT','Open Gate 3:2 · 6960×4640',976,null,1,'en fazla 30 fps'],
-['RAW LT','Full Frame 17:9 · 6960×3672',773,1550,1,''],
-['RAW LT','Super 35 · 5036×2656',406,811,1,''],
-['RAW LT','Super 16 · 2524×1332',103,206,1,'150 fps’e kadar'],
-['RAW ST','Open Gate 3:2 · 6960×4640',1510,null,1,'en fazla 30 fps'],
-['RAW ST','Full Frame 17:9 · 6960×3672',1190,2380,1,''],
-['RAW ST','Super 35 · 5036×2656',624,1250,1,''],
-['RAW ST','Super 16 · 2524×1332',158,316,1,''],
-['RAW HQ','Full Frame 17:9 · 6960×3672',2420,null,1,'Open Gate’te HQ yok'],
-['RAW HQ','Super 35 · 5036×2656',1270,null,1,''],
-['RAW HQ','Super 16 · 2524×1332',321,642,1,'']]},
-{fam:'XF-AVC',info:'.MXF · 4:2:2 10-bit · ses: Linear PCM 24-bit/48 kHz, 4 kanal',rows:[
-['Intra (yüksek)','4K DCI / UHD',500,1000,0,'En yüksek Intra seviyesi'],
-['Intra (orta)','4K DCI / UHD',375,750,0,''],
-['Intra (düşük)','4K DCI / UHD',250,500,0,''],
-['Intra','2K DCI / Full HD',150,250,0,'Full HD 50i: 125'],
-['Long GOP','4K DCI / UHD',150,250,0,''],
-['Long GOP','2K DCI / Full HD',50,50,0,'Full HD 50i: 50 / 25']]},
-{fam:'XF-AVC S',info:'.MP4 · ses: Linear PCM 24-bit/48 kHz 4 kanal ya da AAC-LC 16-bit 2 kanal',rows:[
-['Intra 4:2:2 10-bit','4K DCI / UHD',500,1000,0,'Seviyeler XF-AVC Intra ile aynı: 500/375/250 · 1000/750/500'],
-['Intra 4:2:2 10-bit','2K DCI / Full HD',150,250,0,''],
-['Long GOP 4:2:2 10-bit','4K DCI / UHD',150,250,0,''],
-['Long GOP 4:2:2 10-bit','2K DCI / Full HD',50,50,0,''],
-['Long GOP 4:2:0 8-bit','4K DCI / UHD',100,150,0,'En hafif 4K'],
-['Long GOP 4:2:0 8-bit','2K DCI / Full HD',35,35,0,'']]},
-{fam:'XF-HEVC S',info:'.MP4 · H.265 · ses: Linear PCM ya da AAC-LC · 7K yalnız bu formatta',rows:[
-['Intra 4:2:2 10-bit','Open Gate 3:2 · 6912×4608',1350,null,0,'Düşük seviye: 900 · en fazla 30 fps'],
-['Long GOP 4:2:2 10-bit','Open Gate 3:2 · 6912×4608',486,null,0,'en fazla 30 fps'],
-['Long GOP 4:2:2 10-bit','4K DCI / UHD',135,225,0,'512 GB ≈ 505 dk'],
-['Long GOP 4:2:2 10-bit','2K DCI / Full HD',50,50,0,''],
-['Long GOP 4:2:0 10-bit','4K DCI / UHD',100,150,0,''],
-['Long GOP 4:2:0 10-bit','2K DCI / Full HD',35,35,0,'']]}
+{fam:'Cinema RAW Light',info:'12-bit RAW · .CRM · ses: 24-bit/48 kHz, 4 kanal · bu formatta proxy kaydı yok',rows:[
+['RAW LT','Open Gate 3:2 · 6960×4640',976,null,1,'En fazla 30 fps'],['RAW LT','Full Frame 17:9 · 6960×3672',773,1550,1,''],['RAW LT','Super 35 · 5036×2656',406,811,1,''],['RAW LT','Super 16 · 2524×1332',103,206,1,'150 fps’e kadar'],
+['RAW ST','Open Gate 3:2 · 6960×4640',1510,null,1,'En fazla 30 fps'],['RAW ST','Full Frame 17:9 · 6960×3672',1190,2380,1,''],['RAW ST','Super 35 · 5036×2656',624,1250,1,''],['RAW ST','Super 16 · 2524×1332',158,316,1,''],
+['RAW HQ','Full Frame 17:9 · 6960×3672',2420,null,1,'Open Gate’te HQ yok'],['RAW HQ','Super 35 · 5036×2656',1270,null,1,''],['RAW HQ','Super 16 · 2524×1332',321,642,1,'']]},
+{fam:'XF-AVC',info:'.MXF · 4:2:2 10-bit · ses: 24-bit/48 kHz, 4 kanal',rows:[
+['Intra (yüksek)','4K DCI / UHD',500,1000,0,'En yüksek Intra seviyesi'],['Intra (orta)','4K DCI / UHD',375,750,0,''],['Intra (düşük)','4K DCI / UHD',250,500,0,''],['Intra','2K DCI / Full HD',150,250,0,'Full HD 50i: 125'],
+['Long GOP','4K DCI / UHD',150,250,0,''],['Long GOP','2K DCI / Full HD',50,50,0,'Full HD 50i: 50 ya da 25']]},
+{fam:'XF-AVC S',info:'.MP4 · ses: 24-bit/48 kHz 4 kanal ya da AAC 16-bit 2 kanal',rows:[
+['Intra 4:2:2 10-bit','4K DCI / UHD',500,1000,0,'Seviyeler XF-AVC Intra ile aynı'],['Intra 4:2:2 10-bit','2K DCI / Full HD',150,250,0,''],['Long GOP 4:2:2 10-bit','4K DCI / UHD',150,250,0,''],['Long GOP 4:2:2 10-bit','2K DCI / Full HD',50,50,0,''],
+['Long GOP 4:2:0 8-bit','4K DCI / UHD',100,150,0,'En hafif 4K'],['Long GOP 4:2:0 8-bit','2K DCI / Full HD',35,35,0,'']]},
+{fam:'XF-HEVC S',info:'.MP4 · H.265 · 7K kayıt yalnız bu formatta',rows:[
+['Intra 4:2:2 10-bit','Open Gate 3:2 · 6912×4608',1350,null,0,'Düşük seviye: 900 · en fazla 30 fps'],['Long GOP 4:2:2 10-bit','Open Gate 3:2 · 6912×4608',486,null,0,'En fazla 30 fps'],
+['Long GOP 4:2:2 10-bit','4K DCI / UHD',135,225,0,'512 GB’ta yaklaşık 8,5 saat'],['Long GOP 4:2:2 10-bit','2K DCI / Full HD',50,50,0,''],['Long GOP 4:2:0 10-bit','4K DCI / UHD',100,150,0,''],['Long GOP 4:2:0 10-bit','2K DCI / Full HD',35,35,0,'']]}
 ];
-const SNF=[['7K 3:2 RAW (Open Gate)','30 fps'],['7K 17:9 RAW','60 fps'],['5K RAW (Super 35)','60 fps'],['2,5K RAW (Super 16)','150 fps'],['4K','120 fps'],['2K / Full HD','180 fps (Full Frame’de ≈%12 kırpma)']];
+const SNF=[['7K 3:2 RAW (Open Gate)','30 fps'],['7K 17:9 RAW','60 fps'],['5K RAW (Super 35)','60 fps'],['2,5K RAW (Super 16)','150 fps'],['4K','120 fps'],['2K / Full HD','180 fps (Full Frame’de görüntü %12 kırpılır)']];
 const PROXY=[['4:2:0 8-bit Long GOP','2K / Full HD: 35, 16 ya da 9 Mbps · 1280×720: 6 Mbps'],['4:2:0 10-bit Long GOP','2K / Full HD: 16 ya da 9 Mbps']];
-const FNOTE=['600 Mbps üstü kayıt CFexpress Type B ister (tabloda CF işareti)','Proxy yalnız XF-AVC, XF-AVC S ve XF-HEVC S ile; 60 fps üstü S&F’de çalışmaz','3 sn ön kayıt (pre-record) RAW ve S&F’de yok','Sürekli kayıt RAW ve XF-AVC’de yok; röle kaydı (iki kart arka arkaya) RAW’da yok','Aynı anda kırpma kaydı: 1080×1920 (dikey) ya da 1080×1080 (kare)','Kart süreleri 512 GB içindir; RAW için Canon’un verdiği ≈%7 kayıp hesaba katıldı','Tahmin: Canon Japonya (59.94 Hz) tablosunda en yüksek 4K Intra seviyesi S&F’de 60 fps ile sınırlı; 100–120 fps için orta ya da düşük seviyeyi seç'];
+const FNOTE=['600 Mbps’in üstündeki kayıtlar CFexpress Type B kart ister (tabloda CF ile işaretli)','Proxy yalnız XF-AVC, XF-AVC S ve XF-HEVC S ile çalışır; 60 fps üstündeki ağır çekimde çalışmaz','3 saniyelik ön kayıt (pre-record) RAW’da ve ağır çekimde yok','Sürekli kayıt RAW ve XF-AVC’de yok; iki karta arka arkaya kayıt (röle) RAW’da yok','Aynı anda kırpma kaydı: 1080×1920 (dikey) ya da 1080×1080 (kare)','Kart süreleri 512 GB içindir; RAW için Canon’un verdiği yaklaşık %7 kayıp hesaba katıldı','Tahmin: Canon’un Japonya (59.94 Hz) tablosunda en yüksek 4K Intra seviyesi ağır çekimde 60 fps’le sınırlı; 100–120 fps için orta ya da düşük seviyeyi seç'];
 
-const GEN=['Kartlar kamerada formatlandı, yedek kart çantada','VB99 SE V-mount ve Nano II bataryası (NP-F) dolu','Sistem frekansı 50.00 Hz','Beyaz dengesi Kelvin olarak elle ayarlı','Octopus PL→RF adaptör kilitli, lens oturmuş','Nano II bu lens için kalibre edildi','Monitörde BT.709 görüntü yardımı açık, kayıt Log','Ses seviyesi kulaklıkla test edildi','Tarih, saat ve timecode doğru','Lensler ve 77 mm filtreler temiz','Gimbal bu lensle dengelendi','Ray 360c için uzatma kablosu, Forza için Bowens adaptörü','Çekim izinleri alındı (müşteri, çalışan, hasta yüzleri)'];
+const GEN=['Kartları kamerada formatladım, yedek kart çantada','VB99 SE V-mount ve Nano II’nin NP-F pili dolu','Sistem frekansı 50.00 Hz','Beyaz dengesi Kelvin olarak elle girildi','Octopus PL→RF adaptörü kilitli, lens yerine oturdu','Nano II bu lens için kalibre edildi','Monitörde BT.709 görüntü yardımı açık, kayıt Log’da','Ses seviyesini kulaklıkla dinledim','Tarih, saat ve timecode doğru','Lensler ve 77 mm filtreler temiz','Gimbal bu lensle dengelendi','Ray 360c için uzatma kablosu, Forza için Bowens adaptörü yanımda','Çekim izinleri alındı (müşteri, çalışan, hasta yüzleri)'];
 
-// ---- Kamera konumu, lens ve ışık yükseklikleri (şemaya eklenir)
-const LX={
-'base':{cam:{lens:'Vespid 35 mm',t:'T2.8',h:'Göz hizası, lens konudan 1,5–2 m'},when:['Göğüs plan: 35 mm, T2.8','Yakın plan: 85 mm, ışıklar yerinde kalır','Geniş plan: 18 mm, Forza kadraja girmesin'],h:['Göz hizasının 30–50 cm üstü, 30° aşağı bakar','Göğüs hizası, konuya dönük','Baş üstü 1,8–2 m, aşağı bakar']},
-'rest-tabak':{cam:{lens:'Vespid 85 mm',t:'T2.8',h:'Masadan 30–40 cm yukarı, 25–45° aşağı bakar'},when:['Doku ve buhar: 85 mm, T2.8','Tabak + masa: 35 mm, T4','Tepeden çekim: 35 mm, kamera dik aşağı; Ray tepeye yaklaşır'],h:['Masadan 60–80 cm yukarı, 45° aşağı','Masa seviyesi, hafif yatık','Masa seviyesi, dik','Masadan 30–40 cm yukarı']},
-'rest-mekan':{cam:{lens:'Vespid 18 mm',t:'T2.8',h:'Göğüs hizası, gimbalde'},when:['Giriş ve dolaşma: 18 mm, gimbal','Masa detayı: 35 mm, Forza masaya çevrilir'],h:['','','Baş üstü, 2 m, aşağı bakar','Forza ile aynı yükseklik']},
-'slowmo':{cam:{lens:'Vespid 85 mm',t:'T2.8',h:'Ürün hizası, düz; tripod'},when:['Dökme ve sıçrama: 85 mm, 100 fps','Daha ağır: 2K 180 fps, aynı ışık'],h:['Ürün yüksekliği, difüzöre dönük','Ürünün arkasında, kadrajın tamamını kaplar','Ürün yüksekliği, dik','Ürün yüksekliği, dik','Ürünün 30 cm üstü, hafif aşağı']},
-'klinik-roportaj':{cam:{lens:'Vespid 35 mm',t:'T2.8',h:'Göz hizası, lens kişiden 1,5–2 m'},when:['Göğüs plan: 35 mm, T2.8','Yakın plan: 85 mm, T4; ışıklar yerinde kalır','Dikey Reels: open gate kaydından kırp, ayrı çekim yok'],h:['Göz hizasının 30 cm üstü, 30° aşağı','Göğüs hizası, yüze dönük','Baş üstü 1,8–2 m, aşağı bakar','']},
-'klinik-mekan':{cam:{lens:'Vespid 35 mm',t:'T4',h:'Cihaz hizası'},when:['Mekân geniş: 18 mm, gimbal, ek ışık yok','Cihaz detayı: 35 mm, Ray + reflektör'],h:['Cihazın 50 cm üstü, 45° aşağı','Cihaz hizası','Tavana yakın, köşeye dönük','']},
-'taki-makro':{cam:{lens:'Vespid 85 mm + diopter',t:'T8',h:'Ürünün 15–20° üstünden'},when:['Ürün tam kadraj: 85 mm, T8','Makro detay: 85 mm + diopter, T11','Dönen tabla: 50p, pırıltı hareketle oynar'],h:['Ürünün 20–30 cm üstünde, eğik','Difüzörün 40–50 cm arkasında ve üstünde','Ürünle aynı yükseklik','Ürünün yanında, dik','Ürünün yanında, dik']},
-'emlak-ic':{cam:{lens:'Vespid 18 mm',t:'T4',h:'1,2–1,4 m, tam düz (dikeyler dik)'},when:['Oda geniş: 18 mm','Mutfak, banyo detayı: 35 mm'],h:['','Yerde ya da ayakta, tavana dönük','']},
-'emlak-dis':{cam:{lens:'Vespid 18 mm',t:'T5.6',h:'Göğüs hizası, tam düz; tripod'},when:['Sabah: doğuya bakan cephe aydınlık','Akşam: batıya bakan cephe aydınlık (Araçlar > Güneş)'],h:['','']},
-'endustri':{cam:{lens:'Vespid 35 mm',t:'T4',h:'Göz hizası ya da hafif aşağıdan (güçlü görünüm)'},when:['Hol geniş: 18 mm, ek ışık yok','Operatör: 35 mm, Ray + Forza','Makine detayı: 85 mm, 50p'],h:['Baş hizasının 30–50 cm üstü','Baş üstü 2 m, arkadan','Ray ile aynı yükseklik','']},
-'reels':{cam:{lens:'Vespid 35 mm',t:'T2.8',h:'Göz hizası, lens kişiden 1,2–1,5 m'},when:['Konuşma: 35 mm','Ara planlar ve ürün: 85 mm'],h:['Kameranın hemen üstü, 30° aşağı','Göğüs hizası, yukarı bakar','Fonda, bel hizası']},
-'gece':{cam:{lens:'Vespid 35 mm',t:'T1.9',h:'Göz hizası'},when:['Sokak, dış mekân: 35 mm, T1.9','Geniş atmosfer: 18 mm, Forza kapalı'],h:['','Baş hizasının üstü, 45° aşağı']}};
-for(const r of R){const x=LX[r.id];if(!x||!r.L)continue;r.L.cam=x.cam;r.L.when=x.when;(r.L.items||[]).forEach((it,i)=>{if(x.h[i])it.h=x.h[i]})}
-
-const CATS=['Tümü','Favoriler','Restoran','Klinik','Takı','Emlak','Endüstriyel','Sosyal','Genel'];
-const CELLS=[['fps','Kare hızı'],['sh','Shutter'],['iso','ISO'],['t','Diyafram'],['wb','Beyaz dengesi'],['gm','Gamma']];
-const ROWS=[['lens','Lens'],['nd','ND'],['audio','Ses'],['sup','Destek'],['exp','Pozlama']];
+const CELLS=[['fps','Kare hızı'],['sh','Shutter'],['iso','ISO'],['t','Diyafram'],['wb','Beyaz dengesi'],['gm','Log profili']];
+const ROWS=[['lens','Lens'],['nd','ND filtre'],['exp','Pozlama hedefi'],['audio','Ses'],['sup','Kamera desteği']];
 const K='c50-recete-v1',KC='c50-calc-v1',KB='c50-backup-at';
 const LTN={ray:'ray',forza:'forza'};
 function norm(d){d=d&&typeof d==='object'?d:{};const o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},a=x=>Array.isArray(x)?x:[];
@@ -481,48 +577,89 @@ function listHTML(){const q=V.q.trim().toLocaleLowerCase('tr');let a=all();
 if(V.cat==='Favoriler')a=a.filter(r=>S.favs.includes(r.id));else if(V.cat.startsWith('c:'))a=a.filter(r=>r.client===V.cat.slice(2));else if(V.cat!=='Tümü')a=a.filter(r=>r.cat===V.cat);
 if(q)a=a.filter(r=>JSON.stringify([r.name,r.sub,r.cat,r.fps,r.sh,r.iso,r.t,r.wb,r.gm,r.lens,r.nd,r.rec,r.tips,r.warn,cname(r.client)]).toLocaleLowerCase('tr').includes(q));
 if(!a.length)return `<p class="empty">${V.cat==='Favoriler'&&!q?'Henüz favori yok. Bir reçeteyi açıp ☆ Favori’ye bas.':V.cat.startsWith('c:')&&!q?'Bu müşteriye bağlı reçete yok. Bir reçeteyi “Kopyala ve düzenle” ile bu müşteriye bağla.':'Bu aramada reçete yok.'}</p>`;
-return a.map(r=>{const rc=(r.rec||[])[0];return `<button class="card" data-open="${esc(r.id)}"><span class="ct"><b>${esc(r.name)}</b>${S.favs.includes(r.id)?'<span class="star" aria-label="Favori">★</span>':''}</span><span class="s">${esc(r.cat)}${r.own?' · benim':''}${r.client?' · '+esc(cname(r.client)):''} · ${esc(r.sub)}</span><span class="strip"><span>${esc(sp(r.fps)[0])}</span><span>${esc(sp(r.sh)[0])}</span><span>ISO ${esc(sp(r.iso)[0])}</span><span>${esc(sp(r.t)[0])}</span><span class="g">${esc(sp(r.gm)[0])}</span>${rc&&rc.br?`<span>${esc(rc.br)} Mbps</span>`:''}</span></button>`}).join('')}
+return a.map(r=>{const rc=(r.rec||[])[0];return `<button class="card" data-open="${esc(r.id)}"><span class="ct"><b>${esc(r.name)}</b>${S.favs.includes(r.id)?'<span class="star" aria-label="Favori">★</span>':''}</span><span class="s">${esc(r.sub)}</span><span class="s2">${esc(r.cat)}${r.own?' · benim':''}${r.client?' · '+esc(cname(r.client)):''}</span><span class="strip"><span>${esc(sp(r.fps)[0])}</span><span>${esc(sp(r.sh)[0])}</span><span>ISO ${esc(sp(r.iso)[0])}</span><span>${esc(sp(r.t)[0])}</span><span class="g">${esc(sp(r.gm)[0])}</span>${rc&&rc.br?`<span>${esc(rc.br)} Mbps</span>`:''}</span></button>`}).join('')}
 
-/* ---------- Işık şeması ---------- */
-const LCOL={ray:'#ff4136',forza:'#7cb8ff',prac:'#ffb347',sun:'#ffcf4d'};
-const SHORT={ray:'Ray 360c',forza:'Forza 60B II',refl:'Reflektör',flag:'Bayrak',diff:'Difüzör',prac:'Lamba',win:'Pencere',sun:'Güneş',bg:'Fon'};
-const angTxt=a=>{a=((+a%360)+360)%360;if(a===0)return 'kamera ekseninde, önde';if(a===180)return 'tam arkada';const deg=a<180?a:360-a,side=a<180?'sağ':'sol';return `${deg}° ${side}, ${deg<90?'önde':deg===90?'yanda':'arkada'}`};
-const angShort=a=>{a=((+a%360)+360)%360;if(a===0)return '0°';if(a===180)return '180°';return `${a<180?a:360-a}° ${a<180?'sağ':'sol'}`};
-function lightSVG(L){const it=L.items||[];if(!it.length)return '';
-const W=400,H=330,cx=200,cy=140,amb=t=>['prac','bg','win','sun'].includes(t),maxd=Math.max(1.2,...it.filter(i=>!amb(i.t)).map(i=>+i.d||1)),k=100/maxd,camY=cy+128;
-const P=i=>{const a=(+i.a||0)*Math.PI/180,rp=amb(i.t)?Math.min(115,Math.max(60,(+i.d||1)*k)):Math.max(48,(+i.d||1)*k);let x=cx+Math.sin(a)*rp,y=cy+Math.cos(a)*rp;return[Math.min(W-24,Math.max(24,x)),Math.min(camY-30,Math.max(26,y)),a]};
-let g='',b='',tl='';const pts=[[cx,cy],[cx,camY+10],...it.map(P).map(p=>[p[0],p[1]])];const far=(x,y)=>Math.min(...pts.map(([px,py])=>Math.hypot(px-x,py-y)));
-it.forEach((i,n)=>{const[x,y,a]=P(i),ux=Math.cos(a),uy=-Math.sin(a),num=n+1;let bx=x,by=y;
-if(i.t==='ray'||i.t==='forza'||i.t==='sun'){const c=LCOL[i.t];const sx=cx+ux*22,sy=cy+uy*22,tx=cx-ux*22,ty=cy-uy*22;
-g+=`<polygon points="${x},${y} ${sx},${sy} ${tx},${ty}" fill="${c}" opacity=".13"/>`;
-if(i.t==='sun')for(let r=0;r<8;r++){const q=r*Math.PI/4;b+=`<line x1="${x+Math.cos(q)*16}" y1="${y+Math.sin(q)*16}" x2="${x+Math.cos(q)*22}" y2="${y+Math.sin(q)*22}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`}
-b+=`<circle cx="${x}" cy="${y}" r="13" fill="${c}"/><text x="${x}" y="${y+5}" text-anchor="middle" class="nb" fill="${i.t==='ray'?'#fff':'#0d0e10'}">${num}</text>`;lab(x,y,16,i)}
-else if(i.t==='prac'){b+=`<circle cx="${x}" cy="${y}" r="15" fill="${LCOL.prac}" opacity=".18"/><circle cx="${x}" cy="${y}" r="7" fill="${LCOL.prac}"/>`;bx=x+(x<cx?-16:16);by=y-14;b+=badge(bx,by,num);lab(bx,by,14,i)}
-else{const len=i.t==='bg'?130:i.t==='win'?80:i.t==='diff'?60:40,hx=ux*len/2,hy=uy*len/2;
-if(i.t==='flag')b+=`<line x1="${x-hx}" y1="${y-hy}" x2="${x+hx}" y2="${y+hy}" stroke="#6b6f78" stroke-width="9" stroke-linecap="round"/><line x1="${x-hx}" y1="${y-hy}" x2="${x+hx}" y2="${y+hy}" stroke="#000" stroke-width="6" stroke-linecap="round"/>`;
-else if(i.t==='refl')b+=`<line x1="${x-hx}" y1="${y-hy}" x2="${x+hx}" y2="${y+hy}" stroke="#f4f2ec" stroke-width="6" stroke-linecap="round"/>`;
-else if(i.t==='diff')b+=`<line x1="${x-hx}" y1="${y-hy}" x2="${x+hx}" y2="${y+hy}" stroke="#c9ccd3" stroke-width="4" stroke-dasharray="7 5"/>`;
-else if(i.t==='win')b+=`<line x1="${x-hx}" y1="${y-hy}" x2="${x+hx}" y2="${y+hy}" stroke="#9fd0ff" stroke-width="7"/>`;
-else b+=`<line x1="${x-hx}" y1="${y-hy}" x2="${x+hx}" y2="${y+hy}" stroke="#3a3d44" stroke-width="8" stroke-linecap="round"/>`;
-const e=len/2+15,c1=[x+ux*e,y+uy*e],c2=[x-ux*e,y-uy*e],ok=c=>c[0]>14&&c[0]<W-14&&c[1]>14;const pick=!ok(c1)?c2:!ok(c2)?c1:(far(...c1)>=far(...c2)?c1:c2);bx=pick[0];by=pick[1];b+=badge(bx,by,num);lab(bx,by,14,i)}});
-function lab(x,y,off,i){const nm=(i.t==='bg'?(i.lbl||'Fon'):SHORT[i.t]||i.lbl||'')+(['ray','forza','refl','flag','sun'].includes(i.t)?' · '+angShort(i.a):''),right=x<cx?false:true;let tx=right?x+off:x-off;const anc=right?'start':'end';
-if(right&&tx>W-60){tx=x-off;tl+=`<text x="${tx}" y="${y+4}" text-anchor="end" class="ll">${esc(nm)}</text>`;return}if(!right&&tx<60){tx=x+off;tl+=`<text x="${tx}" y="${y+4}" text-anchor="start" class="ll">${esc(nm)}</text>`;return}
-tl+=`<text x="${tx}" y="${y+4}" text-anchor="${anc}" class="ll">${esc(nm)}</text>`}
-function badge(x,y,n){return `<circle cx="${x}" cy="${y}" r="11" fill="#eeece6"/><text x="${x}" y="${y+4.5}" text-anchor="middle" class="nb" fill="#0d0e10" style="font-size:14px">${n}</text>`}
-return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kuşbakışı ışık şeması">
-<style>.nb{font:700 15px 'Barlow Condensed',sans-serif}.lb{font:600 13px Barlow,sans-serif;fill:#9b9da4}.ll{font:600 13px 'Barlow Condensed',sans-serif;fill:#eeece6;paint-order:stroke;stroke:#08090b;stroke-width:4px}</style>
-<pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#15171b" stroke-width="1"/></pattern>
-<rect width="${W}" height="${H}" fill="url(#gr)"/>
-${g}
-<line x1="${cx}" y1="${cy+18}" x2="${cx}" y2="${camY-4}" stroke="#2a2d33" stroke-width="2" stroke-dasharray="3 5"/>
-${b}${tl}
-<circle cx="${cx}" cy="${cy}" r="17" fill="#2a2d33" stroke="#eeece6" stroke-width="2"/><text x="${cx}" y="${cy+4.5}" text-anchor="middle" class="lb" style="fill:#eeece6">Konu</text>
-<rect x="${cx-22}" y="${camY}" width="44" height="24" rx="5" fill="#1d1f24" stroke="#eeece6" stroke-width="1.5"/><polygon points="${cx-8},${camY} ${cx+8},${camY} ${cx+5},${camY-9} ${cx-5},${camY-9}" fill="#eeece6"/>
-<text x="${cx}" y="${camY+16}" text-anchor="middle" class="lb" style="fill:#eeece6;font-size:12px">C50</text>
-${L.cam?`<text x="${cx+30}" y="${camY+17}" text-anchor="start" class="ll">${esc(L.cam.lens+' · '+L.cam.t)}</text>`:''}<text x="12" y="${H-10}" class="lb" style="font-size:12px">Kuşbakışı · açılar kamera eksenine göre</text></svg>`}
-function legendHTML(L){const cam=L.cam;return `${cam?`<div class="camb"><div><small>Kamera</small><b>C50 · ${esc(cam.lens)} · ${esc(cam.t)}</b><span>${esc(cam.h)}</span></div></div>`:''}
-${lines(L.when).length?`<h3>Hangi plan, hangi lens</h3><ul class="tipl">${lines(L.when).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
-<h3>Kurulum sırası</h3><ul class="legend">${(L.items||[]).map((i,n)=>{const amb=['prac','bg','win'].includes(i.t);return `<li><span class="num ${LTN[i.t]||''}">${n+1}</span><div><b>${esc(i.lbl)}</b>${i.set?`<span>${esc(i.set)}</span>`:''}<div>${amb?'':`<span class="tag">Açı: ${esc(angTxt(i.a))}</span><span class="tag">Mesafe: ≈${f1(+i.d)} m</span>`}${i.h?`<span class="tag">Yükseklik: ${esc(i.h)}</span>`:''}</div></div></li>`}).join('')}</ul>${lines(L.tips).length?`<ul class="tipl">${lines(L.tips).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`}
+/* ---------- Işık şeması (izometrik) ---------- */
+// İzometrik ışık sahnesi. Konu (0,0)'da, kamera 0° yönünde (+y). Mesafeler metre.
+function isoScene(L,opt){opt=opt||{};
+const W=opt.W||400,H=opt.H||260,LW=opt.LW||138,it=L.items||[],cam=L.cam||{},subj=L.subj||'person';
+const rad=Math.PI/180,C30=Math.cos(30*rad);
+const amb=t=>['prac','bg','win','sun'].includes(t);
+const camD=Math.max(1.5,...it.filter(i=>!amb(i.t)).map(i=>+i.d||1))*0.9;
+const dmin=subj==='table'||subj==='product'?0.75:subj==='machine'?0.7:0.45;
+const items=it.map((i,n)=>{const lim=amb(i.t)?Math.max(camD*1.15,1.6):9,d=Math.max(dmin,Math.min(+i.d||1,lim)),a=(+i.a||0)*rad,x=Math.sin(a)*d,y=Math.cos(a)*d,h=Math.hypot(x,y)||1,dir=[-x/h,-y/h];return{i,n,t:i.t,x,y,dir,tan:[-dir[1],dir[0]]}});
+const ext=Math.max(camD+0.3,...items.map(o=>Math.max(Math.abs(o.x),Math.abs(o.y))+0.25));
+const P=(x,y,z)=>[(x-y)*C30,(x+y)*0.5-z];
+const subjTop={person:1.6,table:0.8,product:0.9,building:2.3,room:1.0,machine:1.1}[subj]||1.5,camH=subj==='table'||subj==='product'?1.15:1.45;
+const ZH={ray:1.95,forza:1.75,refl:1.35,flag:1.5,diff:1.6,prac:1.2,win:2.0,sun:2.7,bg:2.1};
+// sığdırma
+const probe=[[-ext,-ext,0],[ext,-ext,0],[ext,ext,0],[-ext,ext,0],[0,0,subjTop+0.2],[0,camD,camH+0.2]];items.forEach(o=>probe.push([o.x,o.y,(ZH[o.t]||1.5)+0.3]));
+const pp=probe.map(p=>P(...p)),mnx=Math.min(...pp.map(p=>p[0])),mxx=Math.max(...pp.map(p=>p[0])),mny=Math.min(...pp.map(p=>p[1])),mxy=Math.max(...pp.map(p=>p[1]));
+const SW=W-LW-6,k=Math.min((SW-8)/(mxx-mnx),(H-46)/(mxy-mny)),ox=4+(SW-8-(mxx-mnx)*k)/2-mnx*k,oy=14+(H-46-(mxy-mny)*k)/2-mny*k;
+const T=(x,y,z)=>{const p=P(x,y,z);return[+(p[0]*k+ox).toFixed(1),+(p[1]*k+oy).toFixed(1)]};
+const pg=(ws,fill,st,sw,ex)=>`<polygon points="${ws.map(w=>T(...w).join(',')).join(' ')}" fill="${fill}"${st?` stroke="${st}" stroke-width="${sw||1}" stroke-linejoin="round"`:''}${ex||''}/>`;
+const ln=(a,b,c,sw,ex)=>{const p=T(...a),q=T(...b);return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-width="${sw||1.4}" stroke-linecap="round"${ex||''}/>`};
+const box=(x,y,z,w,d,h)=>{const A=[x-w/2,y-d/2],B=[x+w/2,y-d/2],C=[x+w/2,y+d/2],D=[x-w/2,y+d/2];return{top:[[...A,z+h],[...B,z+h],[...C,z+h],[...D,z+h]],l:[[...D,z],[...C,z],[...C,z+h],[...D,z+h]],r:[[...B,z],[...C,z],[...C,z+h],[...B,z+h]]}};
+const solid=(b,c1,c2,c3,st)=>pg(b.r,c1,st,0.7)+pg(b.l,c2,st,0.7)+pg(b.top,c3,st,0.7);
+const panel=(x,y,tx,ty,hw,z0,z1)=>[[x-tx*hw,y-ty*hw,z0],[x+tx*hw,y+ty*hw,z0],[x+tx*hw,y+ty*hw,z1],[x-tx*hw,y-ty*hw,z1]];
+const oct=(x,y,tx,ty,r,zc)=>{const ps=[];for(let q=0;q<8;q++){const a=q*Math.PI/4+Math.PI/8;ps.push([x+tx*Math.cos(a)*r,y+ty*Math.cos(a)*r,zc+Math.sin(a)*r])}return ps};
+const COL={ray:'#ff4136',forza:'#7cb8ff',sun:'#ffcf4d',prac:'#ffb347',win:'#9fd0ff'};
+let s=`<rect width="${W}" height="${H}" fill="#08090b"/>`;
+// zemin
+s+=pg([[-ext,-ext,0],[ext,-ext,0],[ext,ext,0],[-ext,ext,0]],'#0f1115','#23262c',1);
+for(let g=-ext+0.5;g<ext-0.01;g+=0.5)s+=ln([g,-ext,0],[g,ext,0],'#171a1f',1)+ln([-ext,g,0],[ext,g,0],'#171a1f',1);
+// gölge ve huzme
+items.forEach(o=>{if(['ray','forza','sun','win'].includes(o.t)){const z=o.t==='win'?1.4:ZH[o.t],tz=subjTop*0.75,sp=0.3;
+s+=pg([[o.x,o.y,z],[o.tan[0]*sp,o.tan[1]*sp,tz],[-o.tan[0]*sp,-o.tan[1]*sp,tz]],COL[o.t],null,0,` opacity="${o.t==='win'?0.1:0.16}"`);
+s+=pg([[o.x,o.y,0],[o.tan[0]*0.45,o.tan[1]*0.45,0],[-o.tan[0]*0.45,-o.tan[1]*0.45,0]],COL[o.t],null,0,' opacity=".07"')}});
+// nesneler, arkadan öne
+const ob=[];
+let sj='';const st='#5f646e';
+if(subj==='person'){sj=solid(box(0,0,0,0.34,0.22,1.3),'#2a2d34','#353941','#474c56',st);const h=T(0,0,1.48);sj+=`<circle cx="${h[0]}" cy="${h[1]}" r="${Math.max(4,0.13*k).toFixed(1)}" fill="#4a4f59" stroke="${st}" stroke-width=".7"/>`}
+else if(subj==='table'||subj==='product'){const hh=subj==='table'?0.72:0.85;sj=solid(box(0,0,0,0.9,0.6,hh),'#2a2d34','#353941','#474c56',st)+solid(box(0,0,hh,0.26,0.26,0.07),'#bdbbb4','#d6d4cd','#f4f2ec','#8a8d94')}
+else if(subj==='machine')sj=solid(box(0,0,0,0.9,0.6,1.1),'#2a2d34','#353941','#474c56',st);
+else if(subj==='building')sj=solid(box(0,0,0,1.5,0.9,2.2),'#2a2d34','#353941','#474c56',st);
+else if(subj==='room'){const c=T(0,0,0);sj=`<circle cx="${c[0]}" cy="${c[1]}" r="4" fill="#9b9da4"/>`}
+ob.push([0,sj]);
+const cy=camD,legs=[[-0.24,cy+0.2],[0.24,cy+0.2],[0,cy-0.22]];
+let cm=legs.map(([x,y])=>ln([x,y,0],[0,cy,camH-0.14],'#8a8d94',1.3)).join('')+solid(box(0,cy,camH-0.14,0.15,0.24,0.17),'#15171b','#1f2227','#2c2f36','#a9abb2')+ln([0,cy-0.12,camH-0.06],[0,cy-0.34,camH-0.08],'#eeece6',Math.max(3,0.07*k));
+ob.push([cy,cm]);
+items.forEach(o=>{const{t,x,y,dir,tan}=o;let g='';const z=ZH[t]||1.5;
+if(t==='ray'||t==='forza'){const c=COL[t];g+=ln([x,y,0.32],[x,y,z-0.1],'#6b6f78',1.3);[[-.17,-.1],[.17,-.1],[0,.19]].forEach(([a,b])=>g+=ln([x+a,y+b,0],[x,y,0.32],'#6b6f78',1.2));
+g+=solid(box(x,y,z-0.1,0.2,0.2,0.2),'#1b1d22','#24272d','#30343b',c);
+const fx=x+dir[0]*0.2,fy=y+dir[1]*0.2;
+if(/softbox|oktabox/i.test(o.i.lbl||'')){const zc=z+0.03,sq=(d,h)=>{const cx=x+dir[0]*d,cy2=y+dir[1]*d;return[[cx-tan[0]*h,cy2-tan[1]*h,zc-h],[cx+tan[0]*h,cy2+tan[1]*h,zc-h],[cx+tan[0]*h,cy2+tan[1]*h,zc+h],[cx-tan[0]*h,cy2-tan[1]*h,zc+h]]},B=sq(0.06,0.1),F=sq(0.42,0.34);
+for(let q=0;q<4;q++){const q2=(q+1)%4;g+=pg([B[q],B[q2],F[q2],F[q]],q%2?'#a7a59e':'#bebcb5','#8a8d94',0.6)}g+=pg(F,'#e9e7e0',c,1.6)}
+else g+=pg(panel(fx,fy,tan[0],tan[1],0.11,z-0.08,z+0.12),c,null,0)}
+else if(t==='refl')g+=ln([x,y,0],[x,y,z-0.35],'#6b6f78',1.2)+pg(oct(x,y,tan[0],tan[1],0.36,z),'#eeece6','#a9abb2',0.8);
+else if(t==='flag')g+=ln([x,y,0],[x,y,0.55],'#6b6f78',1.2)+pg(panel(x,y,tan[0],tan[1],0.28,0.55,z+0.1),'#030304','#8a8d94',1.2);
+else if(t==='diff'){[-1,1].forEach(m=>g+=ln([x+tan[0]*0.42*m,y+tan[1]*0.42*m,0],[x+tan[0]*0.42*m,y+tan[1]*0.42*m,z+0.1],'#8a8d94',1.2));g+=pg(panel(x,y,tan[0],tan[1],0.42,0.55,z+0.1),'#dfe2e8','#eef0f3',1,' fill-opacity=".22" stroke-dasharray="4 3"')}
+else if(t==='prac'){const p=T(x,y,z);g+=ln([x,y,0],[x,y,z-0.05],'#6b6f78',1.2)+`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#ffb347" opacity=".2"/><circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#ffb347"/>`}
+else if(t==='win')g+=pg(panel(x,y,tan[0],tan[1],0.65,0.9,2.0),'#9fd0ff','#d4ebff',1,' fill-opacity=".45"');
+else if(t==='bg')g+=pg(panel(x,y,tan[0],tan[1],1.0,0,2.1),'#20232a','#3a3d44',1);
+else if(t==='sun'){const p=T(x,y,z);for(let r=0;r<8;r++){const q=r*Math.PI/4;g+=`<line x1="${(p[0]+Math.cos(q)*12).toFixed(1)}" y1="${(p[1]+Math.sin(q)*12).toFixed(1)}" x2="${(p[0]+Math.cos(q)*18).toFixed(1)}" y2="${(p[1]+Math.sin(q)*18).toFixed(1)}" stroke="#ffcf4d" stroke-width="2.4" stroke-linecap="round"/>`}g+=`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#ffcf4d"/>`}
+ob.push([x+y,g])});
+ob.sort((a,b)=>a[0]-b[0]).forEach(o=>s+=o[1]);
+// sağ sütun etiketleri + çizgiler
+const SH={ray:'Ray 360c',forza:'Forza 60B II',refl:'Reflektör',flag:'Siyah bayrak',diff:'Difüzör',prac:'Lamba',win:'Pencere',sun:'Güneş',bg:'Fon'};
+const ang=a=>{a=((+a%360)+360)%360;if(a===0)return 'önde, kamera hizasında';if(a===180)return 'tam arkada';const d=a<180?a:360-a;return `${d}° ${a<180?'sağ':'sol'} ${d<90?'önde':d===90?'yanda':'arkada'}`};
+const anchors=items.map(o=>{const p=T(o.x,o.y,(ZH[o.t]||1.5)+(o.t==='ray'||o.t==='forza'?0.25:0.05));return{o,p}}).sort((a,b)=>a.p[1]-b.p[1]);
+const n=anchors.length,top=14,bot=H-34,gap=Math.min(38,(bot-top)/Math.max(1,n));let ys=anchors.map(a=>a.p[1]);
+for(let i=0;i<n;i++)ys[i]=Math.max(ys[i],i?ys[i-1]+gap:top);for(let i=n-1;i>=0;i--)ys[i]=Math.min(ys[i],i<n-1?ys[i+1]-gap:bot-gap+16);for(let i=0;i<n;i++)ys[i]=Math.max(ys[i],i?ys[i-1]+gap:top);
+const lx=W-LW;let lab='';
+anchors.forEach((a,j)=>{const o=a.o,y=+ys[j].toFixed(1),c=o.t==='ray'?'#ff4136':o.t==='forza'?'#7cb8ff':'#eeece6',tc=o.t==='ray'?'#fff':'#0d0e10';
+const nm=['ray','forza','sun'].includes(o.t)?SH[o.t]:(o.i.lbl||SH[o.t]),sub=['prac','bg','win'].includes(o.t)?'':o.i.cam?'kameranın arkasında':ang(o.i.a);
+lab+=`<polyline points="${a.p[0]},${a.p[1]} ${lx-14},${y} ${lx-4},${y}" fill="none" stroke="#4a4e57" stroke-width="1"/>`;
+lab+=`<circle cx="${a.p[0]}" cy="${a.p[1]}" r="8" fill="${c}"/><text x="${a.p[0]}" y="${a.p[1]+4}" text-anchor="middle" class="nb" fill="${tc}">${o.n+1}</text>`;
+lab+=`<text x="${lx}" y="${y+4}" class="ll">${o.n+1}. ${nm}</text>${sub?`<text x="${lx}" y="${y+18}" class="ls">${sub}</text>`:''}`});
+const cp=T(0,cy+0.25,0),cl=`C50 · ${cam.lens||''}${cam.t?' · '+cam.t:''}`,cw=cl.length*6.2;lab+=`<text x="${Math.max(cw/2+6,Math.min(SW-cw/2,cp[0])).toFixed(1)}" y="${Math.min(H-24,cp[1]+16)}" text-anchor="middle" class="ll">${cl}</text>`;
+return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="İzometrik ışık şeması"><style>.nb{font:700 11px 'Barlow Condensed',sans-serif}.ll{font:600 13px 'Barlow Condensed',sans-serif;fill:#eeece6;paint-order:stroke;stroke:#08090b;stroke-width:4px;stroke-linejoin:round}.ls{font:500 12px Barlow,sans-serif;fill:#9b9da4}.lf{font:500 11px Barlow,sans-serif;fill:#6b6f78}</style>${s}${lab}<text x="10" y="${H-9}" class="lf">Açılar kamera eksenine göre · ölçekli değil</text></svg>`}
+
+const angTxt=a=>{a=((+a%360)+360)%360;if(a===0)return 'önde, kamera hizasında';if(a===180)return 'tam arkada';const d=a<180?a:360-a;return `${d}° ${a<180?'sağda':'solda'}, ${d<90?'önde':d===90?'yanda':'arkada'}`};
+function legendHTML(L){const cam=L.cam;return `${cam?`<div class="camb"><small>Kamera</small><b>C50 · ${esc(cam.lens)} · ${esc(cam.t)}</b><span>${esc(cam.h||'')}</span></div>`:''}
+${lines(L.when).length?`<h3>Hangi planda hangi lens</h3><ul class="tipl">${lines(L.when).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+<h3>Işıkları bu sırayla kur</h3><ul class="legend">${(L.items||[]).map((i,n)=>{const amb=['prac','bg','win'].includes(i.t);return `<li><span class="num ${LTN[i.t]||''}">${n+1}</span><div><b>${esc(i.lbl)}</b>${i.txt||i.set?`<span>${esc(i.txt||i.set)}</span>`:''}<div>${amb?'':`<span class="tag">${esc(i.cam?'Kameranın arkasında':angTxt(i.a))}</span><span class="tag">≈${f1(+i.d)} m uzakta</span>`}${i.h?`<span class="tag">${esc(i.h)}</span>`:''}</div></div></li>`}).join('')}</ul>
+${lines(L.tips).length?`<ul class="tipl">${lines(L.tips).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}`}
 
 /* ---------- Kayıt kartı ---------- */
 function recCard(rc,i){const raw=rc.raw||/RAW/.test(rc.fmt||''),br=+rc.br||0,cf=br>600;
@@ -533,23 +670,26 @@ return `<div class="rc${i===0?' a':''}"><div class="rk"><b>${i?'B':'A'}</b><span
 ${rc.note?`<p class="rn">${esc(rc.note)}</p>`:''}</div>`}
 
 /* ---------- Reçete detayı ---------- */
+const SEGS=[['ayar','Ayarlar'],['kayit','Kayıt'],['isik','Işık'],['not','Notlar']];
 function vDetail(){const r=find(V.id);if(!r){V.view='list';return vList()}
-const fav=S.favs.includes(r.id),tips=lines(r.tips),warn=lines(r.warn),ck=(S.checks[r.id]||[]).filter(i=>i<tips.length),rec=(r.rec||[]).filter(x=>x&&x.fmt),L=r.L||{};
-return `<div class="dh"><button class="back" data-act="back">‹ Reçeteler</button><span class="s">${esc(r.cat)}${r.own?' · benim':''}${r.client?' · '+esc(cname(r.client)):''}</span></div>
-<h1>${esc(r.name)}</h1><p class="sub">${esc(r.sub)}</p>
-<div class="mon"><div class="mhd"><span class="stby">STBY</span><span>EOS C50 · Vespid 2 · 50.00 Hz</span></div>
-<div class="grid">${CELLS.map(([k,l])=>{const[v,n]=sp(r[k]);return `<div class="cell"><small>${l}</small><b>${esc(v)}</b>${n?`<i>${esc(n)}</i>`:''}</div>`}).join('')}</div></div>
-<div class="btns"><button class="btn${fav?' on':''}" data-act="fav" aria-pressed="${fav}">${fav?'★ Favoride':'☆ Favori'}</button><button class="btn" data-act="dup">Kopyala ve düzenle</button>${r.own?'<button class="btn" data-act="edit">Düzenle</button><button class="btn" data-act="del">Sil</button>':''}<button class="btn" data-act="planfrom">Bu reçeteyle plan</button></div>
-<div id="confirm"></div>
-<h2>Kayıt</h2>${rec.length?`<div class="recs">${rec.map(recCard).join('')}</div>`:`<p class="note">${esc([r.sensor,r.codec].filter(Boolean).join(' · ')||'Kayıt ayarı girilmemiş.')}</p>`}
-${(L.items||[]).length||lines(L.tips).length?`<h2>Işık kurulumu</h2>${(L.items||[]).length?`<div class="lt">${lightSVG(L)}</div>`:''}${legendHTML(L)}`:''}
-<dl class="rows">${ROWS.filter(([k])=>r[k]).map(([k,l])=>`<div class="row"><dt>${l}</dt><dd>${esc(r[k])}</dd></div>`).join('')}</dl>
-${warn.length?`<h2>Dikkat</h2><ul class="warn">${warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
-${tips.length?`<h2>Sette kontrol<span class="cnt" id="cnt">${ck.length} / ${tips.length}</span></h2><div class="checks">${tips.map((t,i)=>`<label><input type="checkbox" data-ck="${i}"${ck.includes(i)?' checked':''}><span>${esc(t)}</span></label>`).join('')}</div><button class="btn" data-act="rck">Sıfırla</button>`:''}
-<h2>Notlarım</h2><textarea id="note" rows="4" placeholder="Bu reçeteyle ilgili kendi notun: hangi müşteri, ne işe yaradı, neyi değiştirdin…">${esc(S.notes[r.id]||'')}</textarea>`}
+const seg=V.seg||'ayar',fav=S.favs.includes(r.id),tips=lines(r.tips),warn=lines(r.warn),ck=(S.checks[r.id]||[]).filter(i=>i<tips.length),rec=(r.rec||[]).filter(x=>x&&x.fmt),L={...(r.L||{}),subj:r.subj||(r.L||{}).subj};
+let body='';
+if(seg==='ayar')body=`<dl class="rows">${ROWS.filter(([k])=>r[k]).map(([k,l])=>`<div class="row"><dt>${l}</dt><dd>${esc(r[k])}</dd></div>`).join('')}</dl>
+${warn.length?`<h2>Sık yapılan hatalar</h2><ul class="warn">${warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+${tips.length?`<h2>Çekimden önce bak<span class="cnt" id="cnt">${ck.length} / ${tips.length}</span></h2><div class="checks">${tips.map((t,i)=>`<label><input type="checkbox" data-ck="${i}"${ck.includes(i)?' checked':''}><span>${esc(t)}</span></label>`).join('')}</div><button class="btn sm" data-act="rck">İşaretleri temizle</button>`:''}`;
+else if(seg==='kayit')body=rec.length?`<div class="recs">${rec.map(recCard).join('')}</div><p class="note" style="margin-top:12px">Bütün formatlar ve bitrate’ler Kayıt sekmesinde.</p>`:`<p class="note">${esc([r.sensor,r.codec].filter(Boolean).join(' · ')||'Bu reçetede kayıt ayarı yok.')}</p>`;
+else if(seg==='isik')body=(L.items||[]).length?`<div class="lt">${isoScene(L,{W:400,H:260,LW:138})}</div>${legendHTML(L)}`:(lines(L.tips).length?legendHTML(L):'<p class="note">Bu reçetede ışık kurulumu yok.</p>');
+else body=`<textarea id="note" rows="5" placeholder="Bu reçeteyle ilgili kendi notun: hangi müşteri, ne işe yaradı, neyi değiştirdin">${esc(S.notes[r.id]||'')}</textarea>
+<div class="btns"><button class="btn" data-act="planfrom">Bu reçeteyle çekim planı aç</button><button class="btn" data-act="dup">Kopyala ve düzenle</button>${r.own?'<button class="btn" data-act="edit">Düzenle</button><button class="btn" data-act="del">Sil</button>':''}</div><div id="confirm"></div>`;
+return `<div class="dh"><button class="back" data-act="back">‹ Reçeteler</button><span class="pill">${esc(r.cat)}${r.own?' · benim':''}${r.client?' · '+esc(cname(r.client)):''}</span></div>
+<div class="tt"><div><h1>${esc(r.name)}</h1><p class="sub">${esc(r.sub)}</p></div><button class="fav${fav?' on':''}" data-act="fav" aria-pressed="${fav}" aria-label="${fav?'Favorilerden çıkar':'Favorilere ekle'}">${fav?'★':'☆'}</button></div>
+<div class="mon"><div class="grid">${CELLS.map(([k,l])=>{const[v,n]=sp(r[k]);return `<div class="cell"><small>${l}</small><b>${esc(v)}</b>${n?`<i>${esc(n)}</i>`:''}</div>`}).join('')}</div></div>
+<div class="seg" role="tablist">${SEGS.map(([k,l])=>`<button role="tab" data-seg="${k}" aria-pressed="${seg===k}">${l}</button>`).join('')}</div>
+<div class="segb">${body}</div>`}
 
 /* ---------- Düzenleyici ---------- */
-const FIELDS=[['name','Ad',1],['sub','Kısa açıklama',1],['cat','Kategori'],['client','Müşteri'],['fps','Kare hızı'],['sh','Shutter'],['iso','ISO'],['t','Diyafram'],['wb','Beyaz dengesi'],['gm','Gamma'],['lens','Lens',1],['nd','ND',1],['audio','Ses',1],['sup','Destek',1],['exp','Pozlama hedefi',1]];
+const SUBJS=[['person','Kişi'],['table','Masa / tabak'],['product','Ürün / vitrin'],['machine','Cihaz / makine'],['room','Oda'],['building','Bina']];
+const FIELDS=[['name','Ad',1],['sub','Kısa açıklama',1],['cat','Kategori'],['client','Müşteri'],['subj','Şemadaki konu'],['fps','Kare hızı'],['sh','Shutter'],['iso','ISO'],['t','Diyafram'],['wb','Beyaz dengesi'],['gm','Gamma'],['lens','Lens',1],['nd','ND',1],['audio','Ses',1],['sup','Destek',1],['exp','Pozlama hedefi',1]];
 const RF=[['fmt','Format',1],['smp','Örnekleme'],['fr','Kare hızı'],['res','Çözünürlük'],['mode','Sensör modu'],['br','Bitrate (Mbps)'],['ext','Dosya'],['note','Not',1]];
 function vEdit(){const r=V.draft,rec=r.rec||[];const inp=(id,v,req)=>`<input id="${id}" value="${esc(v)}"${req?' required':''}>`;
 return `<div class="dh"><button class="back" data-act="cancel">‹ Vazgeç</button></div>
@@ -557,14 +697,15 @@ return `<div class="dh"><button class="back" data-act="cancel">‹ Vazgeç</butt
 <p class="note">Monitörde büyük görünecek değeri “ · ” ile ayır. Örnek: 50p · 25p kurguda %50 ağır</p>
 <form id="ed" class="form">${FIELDS.map(([k,l,w])=>{const v=r[k]||'',id='f-'+k;let x;
 if(k==='cat')x=`<select id="${id}">${CATS.slice(2).map(c=>opt(c,v,c)).join('')}</select>`;
+else if(k==='subj')x=`<select id="${id}">${SUBJS.map(([v2,l2])=>opt(v2,v||'person',l2)).join('')}</select>`;
 else if(k==='client')x=`<select id="${id}">${opt('',v,'Yok')}${S.clients.map(c=>opt(c.id,v,c.name||'Adsız müşteri')).join('')}</select>`;
 else x=inp(id,v,k==='name');return `<label class="f${w?' full':''}"><span>${l}</span>${x}</label>`}).join('')}
 ${[0,1].map(n=>`<h3>Kayıt ${n?'B (alternatif)':'A (önerilen)'}</h3>${RF.map(([k,l,w])=>`<label class="f${w?' full':''}"><span>${l}</span>${inp(`r${n}-${k}`,(rec[n]||{})[k]??'')}</label>`).join('')}`).join('')}
 <h3>Işık ve kontrol</h3>
-<p class="note">Işık şeması kopyaladığın reçeteden gelir. Aşağıya kendi ışık notlarını yazabilirsin.</p>
+<p class="note">Işık şeması kopyaladığın reçeteden gelir. Kendi ışık notlarını aşağıya yazabilirsin.</p>
 <label class="f full"><span>Işık notları (her satır bir madde)</span><textarea id="f-ltips" rows="3">${esc(lines((r.L||{}).tips).join('\n'))}</textarea></label>
-<label class="f full"><span>Sette kontrol (her satır bir madde)</span><textarea id="f-tips" rows="4">${esc(lines(r.tips).join('\n'))}</textarea></label>
-<label class="f full"><span>Dikkat (her satır bir madde)</span><textarea id="f-warn" rows="3">${esc(lines(r.warn).join('\n'))}</textarea></label>
+<label class="f full"><span>Çekimden önce bak (her satır bir madde)</span><textarea id="f-tips" rows="4">${esc(lines(r.tips).join('\n'))}</textarea></label>
+<label class="f full"><span>Sık yapılan hatalar (her satır bir madde)</span><textarea id="f-warn" rows="3">${esc(lines(r.warn).join('\n'))}</textarea></label>
 <div class="btns"><button class="btn pri" type="submit">Kaydet</button><button class="btn" type="button" data-act="cancel">Vazgeç</button></div></form>`}
 
 /* ---------- Kayıt formatları ---------- */
@@ -728,8 +869,9 @@ box.innerHTML=p.shots.map((s,i)=>`<div class="shot"><input type="checkbox" data-
 const h=document.querySelector('.dh .s');if(h)h.textContent=`${p.shots.filter(s=>s.ok).length} / ${p.shots.length} sahne`}
 function addShot(){const p=curPlan(),i=document.getElementById('p-new');if(!p||!i||!i.value.trim())return;p.shots.push({t:i.value.trim(),ok:false});i.value='';save();shotsRedraw();i.focus()}
 
-app.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-cat],[data-act],[data-plan],[data-client],[data-jump]');if(!t)return;
-if(t.dataset.open)return go('detail',{id:t.dataset.open});
+app.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-cat],[data-act],[data-plan],[data-client],[data-jump],[data-seg]');if(!t)return;
+if(t.dataset.open)return go('detail',{id:t.dataset.open,seg:'ayar'});
+if(t.dataset.seg){V.seg=t.dataset.seg;render();return}
 if(t.dataset.plan)return go('pland',{pid:t.dataset.plan});
 if(t.dataset.client)return go('client',{cid:t.dataset.client});
 if(t.dataset.jump){const s=document.getElementById(t.dataset.jump);if(s)s.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -745,6 +887,7 @@ else if(a==='delok'){S.custom=S.custom.filter(x=>x.id!==V.id);S.favs=S.favs.filt
 else if(a==='cno')conf('');
 else if(a==='cancel'){V.draft=null;go(V.back==='detail'&&find(V.id)?'detail':'list')}
 else if(a==='rck'){delete S.checks[V.id];save();render()}
+else if(a==='planseg')go('detail',{seg:'not'});
 else if(a==='rgen'){S.gen=[];save();render()}
 else if(a==='exp')exportBk();
 else if(a==='impok'&&V.imp){S=V.imp;V.imp=null;save();render();bkMsg('<p class="note">Yedek geri yüklendi.</p>')}
@@ -788,7 +931,7 @@ app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='p-new'){e.
 app.addEventListener('submit',e=>{e.preventDefault();const d=V.draft;if(!d)return;const o={id:d.id},v=id=>{const el=document.getElementById(id);return el?el.value.trim():''};
 for(const[k]of FIELDS)o[k]=v('f-'+k);
 o.rec=[0,1].map(n=>{const x={};for(const[k]of RF)x[k]=v(`r${n}-${k}`);x.br=parseFloat(x.br)||0;x.raw=/RAW/i.test(x.fmt)?1:0;return x}).filter(x=>x.fmt);
-o.L={items:(d.L&&d.L.items)||[],tips:lines(v('f-ltips'))};o.tips=lines(v('f-tips'));o.warn=lines(v('f-warn'));
+o.L={...(d.L||{}),items:(d.L&&d.L.items)||[],tips:lines(v('f-ltips'))};o.tips=lines(v('f-tips'));o.warn=lines(v('f-warn'));
 if(d.sensor)o.sensor=d.sensor;if(d.codec)o.codec=d.codec;
 if(!o.name){document.getElementById('f-name').focus();return}
 const i=S.custom.findIndex(x=>x.id===o.id);if(i>=0)S.custom[i]=o;else S.custom.unshift(o);
