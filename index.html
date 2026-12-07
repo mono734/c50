@@ -43,6 +43,19 @@ h3{font:600 19px/1.2 'Barlow Condensed',sans-serif;margin:18px 0 6px}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 input,select,textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px;min-height:46px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scene{margin:0 0 14px}
+.sw{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#08090b}
+.sw img{display:block;width:100%;height:auto}
+.pin{position:absolute;display:flex;align-items:center;gap:4px;transform:translate(-11px,-50%);padding:0;border:0;background:none;color:var(--ink);font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pin.l{flex-direction:row-reverse;transform:translate(calc(-100% + 11px),-50%)}
+.pin i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-style:normal;font-size:13px;background:var(--ink);color:var(--bg);box-shadow:0 0 0 2px rgba(0,0,0,.55)}
+.pin.ray i{background:var(--red);color:#fff}.pin.forza i{background:var(--blue);color:#0d0e10}.pin.cam i{background:var(--yel);color:#0d0e10}
+.pin span{padding:3px 6px;border-radius:6px;background:rgba(8,9,11,.78);border:1px solid rgba(255,255,255,.14);white-space:nowrap}
+.pin.on i{box-shadow:0 0 0 2px #fff,0 0 0 5px rgba(255,255,255,.25)}.pin.on span{border-color:#fff}
+.scene figcaption{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--mut);font-size:14px;min-height:20px}
+.scene figcaption.act{color:#cfcdc6}.scene figcaption b{display:block;color:var(--ink);font-size:16px}.scene figcaption span{display:block;margin-top:2px}.scene figcaption .pt{color:var(--mut);font-size:14px;margin-top:4px}
+.sch{display:flex;align-items:baseline;gap:8px;margin:18px 0 8px;font-size:15px}.sch small{color:var(--mut);font:400 13px Barlow,sans-serif}
+@media(max-width:400px){.pin{font-size:11px}.pin span{padding:2px 5px}}
 </style>
 </head>
 <body>
@@ -530,6 +543,38 @@ const FNOTE=['600 Mbps’in üstündeki kayıtlar CFexpress Type B kart ister (t
 
 const GEN=['Kartları kamerada formatladım, yedek kart çantada','VB99 SE V-mount ve Nano II’nin NP-F pili dolu','Sistem frekansı 50.00 Hz','Beyaz dengesi Kelvin olarak elle girildi','Octopus PL→RF adaptörü kilitli, lens yerine oturdu','Nano II bu lens için kalibre edildi','Monitörde BT.709 görüntü yardımı açık, kayıt Log’da','Ses seviyesini kulaklıkla dinledim','Tarih, saat ve timecode doğru','Lensler ve 77 mm filtreler temiz','Gimbal bu lensle dengelendi','Ray 360c için uzatma kablosu, Forza için Bowens adaptörü yanımda','Çekim izinleri alındı (müşteri, çalışan, hasta yüzleri)'];
 
+/* ---------- Sahne görselleri (Gemini) ----------
+   p: [ışık no (1'den başlar) ya da 'c' = kamera, x oranı, y oranı, etiket yönü 'l'/'r' (boşsa otomatik)] */
+const IMG={
+'base':{p:[[1,.35,.24,'l'],[2,.60,.51],[3,.65,.25],['c',.375,.57]]},
+'emlak-dis':{p:[[1,.31,.32],[2,.44,.40],['c',.17,.62]]},
+'emlak-ic':{p:[[1,.60,.32],[2,.36,.45,'l'],[3,.69,.45],['c',.32,.61]]},
+'endustri':{p:[[1,.32,.33],[2,.64,.26,'r'],[3,.76,.58],[4,.35,.22],['c',.34,.63]]},
+'etkinlik':{p:[[1,.60,.25],[2,.32,.27],['c',.41,.54]]},
+'gece':{p:[[1,.42,.13],[2,.30,.46],['c',.36,.63]]},
+'kafe-icecek':{p:[[1,.62,.14],[2,.39,.48],[3,.62,.55],[4,.38,.39],['c',.32,.61]]},
+'klinik-mekan':{p:[[1,.44,.29],[2,.62,.48],[3,.24,.45],[4,.60,.17],['c',.38,.63]]},
+'klinik-roportaj':{p:[[1,.38,.30],[2,.64,.53,'r'],[3,.70,.33,'r'],[4,.58,.20],['c',.39,.57]]},
+'kuyumcu-magaza':{p:[[1,.51,.52],[2,.35,.20],[3,.30,.33],[4,.33,.48,'l'],['c',.38,.64]]},
+'pastane-vitrin':{p:[[1,.57,.46],[2,.32,.15],[3,.28,.50,'l'],[4,.64,.72],['c',.39,.56]]},
+'reels':{p:[[1,.42,.29,'l'],[2,.49,.50],[3,.53,.28,'r'],['c',.39,.56,'l']]},
+'rest-mekan':{p:[[1,.41,.30,'l'],[2,.70,.37],[3,.27,.43,'l'],[4,.34,.49],['c',.39,.57,'l']]},
+'rest-tabak':{p:[[1,.45,.20],[2,.60,.52],[3,.35,.40,'l'],[4,.63,.41],['c',.38,.60]]},
+'slowmo':{p:[[1,.45,.29],[2,.60,.12],[3,.73,.43],[4,.30,.34,'l'],[5,.64,.58,'r'],['c',.36,.61]]},
+'taki-makro':{p:[[1,.44,.30],[2,.40,.15],[3,.65,.42,'r'],[4,.47,.45,'l'],[5,.57,.50,'r'],['c',.32,.64]]},
+'urun-eticaret':{p:[[1,.27,.24,'l'],[2,.70,.58],[3,.48,.28,'r'],[4,.66,.21,'r'],['c',.36,.60,'l']]}
+};
+const PSH={ray:'Ray 360c',forza:'Forza 60B II',sun:'Güneş',win:'Pencere'};
+function sceneHTML(r,L){const im=IMG[r.img||r.id];if(!im)return'';const it=L.items||[];
+const pins=im.p.map(([k,x,y,s])=>{const cam=k==='c',i=cam?null:it[k-1];if(!cam&&!i)return'';if(cam&&!L.cam)return'';
+const side=s||(x>.62?'l':'r'),cls=cam?'cam':(LTN[i.t]||'');
+const name=cam?'C50 · '+String(L.cam.lens||'').replace('Vespid ',''):(PSH[i.t]||i.lbl);
+return `<button class="pin ${cls} ${side}" style="left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%" data-pin="${k}" aria-label="${esc(name)}"><i>${cam?'C':k}</i><span>${esc(name)}</span></button>`}).join('');
+return `<figure class="scene"><div class="sw"><img src="images/${esc(r.img||r.id)}.webp" alt="Sahne görünümü" width="1200" height="896" decoding="async">${pins}</div><figcaption id="pinfo">Bir etikete dokun: nerede, ne kadar uzakta, hangi yükseklikte.</figcaption></figure>`}
+function pinInfo(r,k){const L=r.L||{};if(k==='c'){const c=L.cam||{};return `<b>C50 · ${esc(c.lens||'')} · ${esc(c.t||'')}</b>${c.h?`<span>${esc(c.h)}</span>`:''}`}
+const i=(L.items||[])[k-1];if(!i)return'';const amb=['prac','bg','win'].includes(i.t);
+return `<b>${k}. ${esc(i.lbl)}</b><span>${[amb?'':(i.cam?'Kameranın arkasında':angTxt(i.a)),amb?'':'≈'+f1(+i.d)+' m uzakta',i.h||''].filter(Boolean).map(esc).join(' · ')}</span>${i.txt?`<span class="pt">${esc(i.txt)}</span>`:''}`}
+
 const CELLS=[['fps','Kare hızı'],['sh','Shutter'],['iso','ISO'],['t','Diyafram'],['wb','Beyaz dengesi'],['gm','Log profili']];
 const ROWS=[['lens','Lens'],['nd','ND filtre'],['exp','Pozlama hedefi'],['audio','Ses'],['sup','Kamera desteği']];
 const K='c50-recete-v1',KC='c50-calc-v1',KB='c50-backup-at';
@@ -678,7 +723,7 @@ if(seg==='ayar')body=`<dl class="rows">${ROWS.filter(([k])=>r[k]).map(([k,l])=>`
 ${warn.length?`<h2>Sık yapılan hatalar</h2><ul class="warn">${warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
 ${tips.length?`<h2>Çekimden önce bak<span class="cnt" id="cnt">${ck.length} / ${tips.length}</span></h2><div class="checks">${tips.map((t,i)=>`<label><input type="checkbox" data-ck="${i}"${ck.includes(i)?' checked':''}><span>${esc(t)}</span></label>`).join('')}</div><button class="btn sm" data-act="rck">İşaretleri temizle</button>`:''}`;
 else if(seg==='kayit')body=rec.length?`<div class="recs">${rec.map(recCard).join('')}</div><p class="note" style="margin-top:12px">Bütün formatlar ve bitrate’ler Kayıt sekmesinde.</p>`:`<p class="note">${esc([r.sensor,r.codec].filter(Boolean).join(' · ')||'Bu reçetede kayıt ayarı yok.')}</p>`;
-else if(seg==='isik')body=(L.items||[]).length?`<div class="lt">${isoScene(L,{W:400,H:260,LW:138})}</div>${legendHTML(L)}`:(lines(L.tips).length?legendHTML(L):'<p class="note">Bu reçetede ışık kurulumu yok.</p>');
+else if(seg==='isik')body=(L.items||[]).length?`${sceneHTML(r,L)}${IMG[r.img||r.id]?'<h3 class="sch">Ölçekli şema <small>açı ve mesafeler bunda kesin</small></h3>':''}<div class="lt">${isoScene(L,{W:400,H:260,LW:138})}</div>${legendHTML(L)}`:(lines(L.tips).length?legendHTML(L):'<p class="note">Bu reçetede ışık kurulumu yok.</p>');
 else body=`<textarea id="note" rows="5" placeholder="Bu reçeteyle ilgili kendi notun: hangi müşteri, ne işe yaradı, neyi değiştirdin">${esc(S.notes[r.id]||'')}</textarea>
 <div class="btns"><button class="btn" data-act="planfrom">Bu reçeteyle çekim planı aç</button><button class="btn" data-act="dup">Kopyala ve düzenle</button>${r.own?'<button class="btn" data-act="edit">Düzenle</button><button class="btn" data-act="del">Sil</button>':''}</div><div id="confirm"></div>`;
 return `<div class="dh"><button class="back" data-act="back">‹ Reçeteler</button><span class="pill">${esc(r.cat)}${r.own?' · benim':''}${r.client?' · '+esc(cname(r.client)):''}</span></div>
@@ -869,7 +914,8 @@ box.innerHTML=p.shots.map((s,i)=>`<div class="shot"><input type="checkbox" data-
 const h=document.querySelector('.dh .s');if(h)h.textContent=`${p.shots.filter(s=>s.ok).length} / ${p.shots.length} sahne`}
 function addShot(){const p=curPlan(),i=document.getElementById('p-new');if(!p||!i||!i.value.trim())return;p.shots.push({t:i.value.trim(),ok:false});i.value='';save();shotsRedraw();i.focus()}
 
-app.addEventListener('click',e=>{const t=e.target.closest('[data-open],[data-cat],[data-act],[data-plan],[data-client],[data-jump],[data-seg]');if(!t)return;
+app.addEventListener('click',e=>{const t=e.target.closest('[data-pin],[data-open],[data-cat],[data-act],[data-plan],[data-client],[data-jump],[data-seg]');if(!t)return;
+if(t.dataset.pin){const r=find(V.id),k=t.dataset.pin==='c'?'c':+t.dataset.pin,on=t.classList.contains('on');for(const x of app.querySelectorAll('.pin.on'))x.classList.remove('on');const f=document.getElementById('pinfo');if(on){f.innerHTML='Bir etikete dokun: nerede, ne kadar uzakta, hangi yükseklikte.';f.classList.remove('act')}else if(r){t.classList.add('on');f.innerHTML=pinInfo(r,k);f.classList.add('act')}return}
 if(t.dataset.open)return go('detail',{id:t.dataset.open,seg:'ayar'});
 if(t.dataset.seg){V.seg=t.dataset.seg;render();return}
 if(t.dataset.plan)return go('pland',{pid:t.dataset.plan});
@@ -879,7 +925,7 @@ if(t.dataset.cat){V.cat=t.dataset.cat;for(const c of app.querySelectorAll('.chip
 const a=t.dataset.act,r=find(V.id);
 if(a==='back')go('list');
 else if(a==='fav'&&r){S.favs=S.favs.includes(r.id)?S.favs.filter(x=>x!==r.id):S.favs.concat(r.id);save();render()}
-else if(a==='dup'&&r){const c=JSON.parse(JSON.stringify(r));delete c.own;c.id=nid();c.name=r.name+' (kopya)';c._new=true;go('edit',{draft:c,back:'detail'})}
+else if(a==='dup'&&r){const c=JSON.parse(JSON.stringify(r));delete c.own;c.id=nid();c.img=r.img||r.id;c.name=r.name+' (kopya)';c._new=true;go('edit',{draft:c,back:'detail'})}
 else if(a==='edit'&&r)go('edit',{draft:JSON.parse(JSON.stringify(S.custom.find(x=>x.id===r.id)||r)),back:'detail'});
 else if(a==='new')go('edit',{draft:{id:nid(),_new:true,name:'',cat:'Genel',client:V.cat.startsWith('c:')?V.cat.slice(2):'',sub:'',fps:'25p',sh:'180° · 1/50',iso:'800',t:'T2.8',wb:'5600K',gm:'C-Log 3',rec:[{fmt:'XF-AVC Intra',ext:'.MXF',smp:'4:2:2 10-bit',res:'3840×2160 UHD',mode:'Full Frame 16:9',fr:'25P',br:375}],L:{items:[],tips:[]},tips:[],warn:[]},back:'list'});
 else if(a==='del')conf('<div class="conf"><span>Bu reçete silinsin mi? Notları ve kontrol işaretleri de silinir.</span><button class="btn pri" data-act="delok">Evet, sil</button><button class="btn" data-act="cno">Vazgeç</button></div>');
@@ -932,7 +978,7 @@ app.addEventListener('submit',e=>{e.preventDefault();const d=V.draft;if(!d)retur
 for(const[k]of FIELDS)o[k]=v('f-'+k);
 o.rec=[0,1].map(n=>{const x={};for(const[k]of RF)x[k]=v(`r${n}-${k}`);x.br=parseFloat(x.br)||0;x.raw=/RAW/i.test(x.fmt)?1:0;return x}).filter(x=>x.fmt);
 o.L={...(d.L||{}),items:(d.L&&d.L.items)||[],tips:lines(v('f-ltips'))};o.tips=lines(v('f-tips'));o.warn=lines(v('f-warn'));
-if(d.sensor)o.sensor=d.sensor;if(d.codec)o.codec=d.codec;
+if(d.sensor)o.sensor=d.sensor;if(d.codec)o.codec=d.codec;if(d.img)o.img=d.img;
 if(!o.name){document.getElementById('f-name').focus();return}
 const i=S.custom.findIndex(x=>x.id===o.id);if(i>=0)S.custom[i]=o;else S.custom.unshift(o);
 save();V.draft=null;go('detail',{id:o.id})});

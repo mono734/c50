@@ -1,6 +1,6 @@
 // C50 Reçete — çevrimdışı önbellek
 // Uygulamayı güncellediğinde aşağıdaki sürümü bir artır (v2, v3...).
-const CACHE = 'c50-recete-v5';
+const CACHE = 'c50-recete-v6';
 const FILES = [
   './',
   './index.html',
@@ -18,7 +18,24 @@ const FILES = [
   './fonts/barlow-latin-500-normal.woff2',
   './fonts/barlow-latin-ext-500-normal.woff2',
   './fonts/barlow-latin-600-normal.woff2',
-  './fonts/barlow-latin-ext-600-normal.woff2'
+  './fonts/barlow-latin-ext-600-normal.woff2',
+  './images/base.webp',
+  './images/emlak-dis.webp',
+  './images/emlak-ic.webp',
+  './images/endustri.webp',
+  './images/etkinlik.webp',
+  './images/gece.webp',
+  './images/kafe-icecek.webp',
+  './images/klinik-mekan.webp',
+  './images/klinik-roportaj.webp',
+  './images/kuyumcu-magaza.webp',
+  './images/pastane-vitrin.webp',
+  './images/reels.webp',
+  './images/rest-mekan.webp',
+  './images/rest-tabak.webp',
+  './images/slowmo.webp',
+  './images/taki-makro.webp',
+  './images/urun-eticaret.webp'
 ];
 
 self.addEventListener('install', e => {
